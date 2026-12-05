@@ -1,7 +1,7 @@
 {
-  "version": "1.0.90",
+  "version": "1.0.91",
   "schema_version": 1,
-  "last_updated": "2026-12-05T08:03:24.031061+00:00",
+  "last_updated": "2026-12-05T08:42:37.718889+00:00",
   "agents": {
     "openclaude": {
       "id": "openclaude",
@@ -17119,6 +17119,1034 @@
         "vendor": "astral-sh",
         "notes": "Uses the macOS/Linux Homebrew formula. Select project configuration and paths explicitly. Linting, formatting, auto-fixes and Git/editor hook installation are separate operations; installation does not inspect or modify a project.",
         "license": "MIT"
+      }
+    },
+    "lightrag": {
+      "id": "lightrag",
+      "name": "LightRAG Server",
+      "description": "Serves graph-based retrieval and document knowledge for agent applications",
+      "category": "research",
+      "tags": [
+        "agents",
+        "research"
+      ],
+      "homepage": "https://github.com/HKUDS/LightRAG",
+      "repository": "https://github.com/HKUDS/LightRAG",
+      "documentation": "https://github.com/HKUDS/LightRAG#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "lightrag-hku",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "uv tool install --with-executables-from 'lightrag-hku[api]' lightrag-hku",
+          "update_cmd": "uv tool upgrade lightrag-hku",
+          "uninstall_cmd": "uv tool uninstall lightrag-hku",
+          "prereqs": [
+            "uv"
+          ],
+          "metadata": {
+            "with_executables_from": "lightrag-hku[api]"
+          }
+        }
+      },
+      "detection": {
+        "executables": [
+          "lightrag-server"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/HKUDS/LightRAG/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "41030",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOM6XxNA",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/HKUDS/LightRAG/commit/4cc6e8b6d5e71c74c292f2e462264d865186af01",
+        "vendor": "HKUDS",
+        "notes": "Requires Python 3.11+ and compatible native dependencies. This method selects the api extra through uv with_executables_from while retaining lightrag-hku as the managed distribution. Configure storage, embedding/LLM providers, document access, authentication and network binding separately. Ingestion can send selected documents to providers. Optional offline backends and model downloads need their own setup.",
+        "license": "MIT"
+      }
+    },
+    "skyvern": {
+      "id": "skyvern",
+      "name": "Skyvern CLI",
+      "description": "Runs browser automation tasks and workflows for agent applications",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/Skyvern-AI/skyvern",
+      "repository": "https://github.com/Skyvern-AI/skyvern",
+      "documentation": "https://github.com/Skyvern-AI/skyvern#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "skyvern",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install skyvern",
+          "update_cmd": "uv tool upgrade skyvern",
+          "uninstall_cmd": "uv tool uninstall skyvern",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "skyvern"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/Skyvern-AI/skyvern/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "23615",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOLZTCGg",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/Skyvern-AI/skyvern/commit/8703dc009dd10cda43c430e3a67bc12100863990",
+        "vendor": "Skyvern-AI",
+        "notes": "Requires Python 3.11–3.14. Installs the base CLI for configured remote/cloud workflows. Embedded local and self-hosted server modes require the local or server extras, browser downloads and additional services; they are separate from this method. Configure API credentials, task inputs and browser permissions explicitly.",
+        "license": "AGPL-3.0"
+      }
+    },
+    "litellm": {
+      "id": "litellm",
+      "name": "LiteLLM CLI",
+      "description": "Routes agent model requests through a configurable inference proxy",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/BerriAI/litellm",
+      "repository": "https://github.com/BerriAI/litellm",
+      "documentation": "https://github.com/BerriAI/litellm#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "litellm",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "uv tool install --with-executables-from 'litellm[proxy]' litellm",
+          "update_cmd": "uv tool upgrade litellm",
+          "uninstall_cmd": "uv tool uninstall litellm",
+          "prereqs": [
+            "uv"
+          ],
+          "metadata": {
+            "with_executables_from": "litellm[proxy]"
+          }
+        }
+      },
+      "detection": {
+        "executables": [
+          "litellm"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/BerriAI/litellm/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "64520",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOKALCgQ",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/BerriAI/litellm/commit/8a9378c2b6d927d3133fcdc716939b4ee6cddd07",
+        "vendor": "BerriAI",
+        "notes": "Requires Python 3.10–3.15 with compatible native dependencies; Python 3.12 is a conservative choice. Selects the proxy extra through uv with_executables_from. Configure model credentials, routing, authentication, budgets, storage and network binding before starting services. The package also exposes lite and litellm-proxy. Request processing can send prompts to configured providers."
+      }
+    },
+    "mcp-python": {
+      "id": "mcp-python",
+      "name": "MCP Python Development CLI",
+      "description": "Develops, runs and registers Python MCP servers from the terminal",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/modelcontextprotocol/python-sdk",
+      "repository": "https://github.com/modelcontextprotocol/python-sdk",
+      "documentation": "https://github.com/modelcontextprotocol/python-sdk#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "mcp",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install --with-executables-from 'mcp[cli]' mcp",
+          "update_cmd": "uv tool upgrade mcp",
+          "uninstall_cmd": "uv tool uninstall mcp",
+          "prereqs": [
+            "uv"
+          ],
+          "metadata": {
+            "with_executables_from": "mcp[cli]"
+          }
+        }
+      },
+      "detection": {
+        "executables": [
+          "mcp"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "25063",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOM2n80g",
+        "recent_activity_date": "2026-11-05",
+        "recent_activity_url": "https://github.com/modelcontextprotocol/python-sdk/commit/77001c96f9507be0f4d009b83210a384a5e08bda",
+        "vendor": "modelcontextprotocol",
+        "notes": "The verified published release requires Python 3.10+; the current source branch requires 3.11+. Selects mcp[cli] through uv with_executables_from while managing the base mcp distribution. It supplies the mcp executable. Development inspection needs Node/npm for the Inspector; server code, tool permissions and client registration remain explicit setup steps.",
+        "license": "MIT"
+      }
+    },
+    "conductor": {
+      "id": "conductor",
+      "name": "Microsoft Conductor CLI",
+      "description": "Coordinates declarative multi-agent workflows and coding providers",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/microsoft/conductor",
+      "repository": "https://github.com/microsoft/conductor",
+      "documentation": "https://github.com/microsoft/conductor#readme",
+      "install_methods": {
+        "native": {
+          "method": "native",
+          "package": "conductor-cli",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "uv tool install git+https://github.com/microsoft/conductor.git",
+          "update_cmd": "uv tool install --force --refresh git+https://github.com/microsoft/conductor.git",
+          "uninstall_cmd": "uv tool uninstall conductor-cli",
+          "prereqs": [
+            "uv",
+            "git"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "conductor"
+        ],
+        "version_cmd": "conductor --version"
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/microsoft/conductor/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "515",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDORG39AA",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/microsoft/conductor/commit/7524f85b34319d3d6fbc727eafae1dbaf9d1036f",
+        "vendor": "microsoft",
+        "notes": "Requires Python 3.12+, uv and Git. Installs directly from Microsoft conductor through uv; the unrelated PyPI conductor-cli distribution is not used. Configure workflow files, agent-provider SDKs/authentication and execution permissions separately. Source installations have no automatic release checks; use agentmgr agent update conductor --force to refresh upstream source.",
+        "license": "MIT"
+      }
+    },
+    "humanlayer": {
+      "id": "humanlayer",
+      "name": "HumanLayer CLI",
+      "description": "Manages authenticated hosts and daemons for coding-agent sessions",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/humanlayer/humanlayer",
+      "repository": "https://github.com/humanlayer/humanlayer",
+      "documentation": "https://github.com/humanlayer/humanlayer#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@humanlayer/cli",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @humanlayer/cli",
+          "update_cmd": "npm update -g @humanlayer/cli",
+          "uninstall_cmd": "npm uninstall -g @humanlayer/cli",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "humanlayer"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/humanlayer/humanlayer/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "13001",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOMfskyA",
+        "recent_activity_date": "2026-12-03",
+        "recent_activity_url": "https://github.com/humanlayer/humanlayer/commit/ec102373a715313eb1a3c634d11d6974471317c4",
+        "vendor": "humanlayer",
+        "notes": "Uses the current @humanlayer/cli npm launcher and its optional native packages. Supports macOS/Linux x64 and arm64, and Windows x64; use a current Node runtime and allow optional dependencies. Authentication, organization access, agent-provider setup and daemon startup are separate steps. Credentials are stored on the selected host; daemon sessions execute with its configured permissions.",
+        "license": "Apache-2.0"
+      }
+    },
+    "coder": {
+      "id": "coder",
+      "name": "Coder CLI",
+      "description": "Manages remote development workspaces used by coding agents",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/coder/coder",
+      "repository": "https://github.com/coder/coder",
+      "documentation": "https://github.com/coder/coder#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "coder",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install coder",
+          "update_cmd": "brew upgrade coder",
+          "uninstall_cmd": "brew uninstall coder",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "coder"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/coder/coder/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "17563",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOGkVX1g",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/coder/coder/commit/9023596af76aaab400c3f712c1022022069579dd",
+        "vendor": "coder",
+        "notes": "Uses the macOS/Linux Homebrew formula. Configure a Coder deployment, authentication, workspace templates and agent execution permissions separately. Starting workspaces can provision infrastructure and incur provider costs. Package installation does not start a server or create workspaces.",
+        "license": "AGPL-3.0"
+      }
+    },
+    "git-ai": {
+      "id": "git-ai",
+      "name": "Git AI CLI",
+      "description": "Tracks AI-generated code attribution across Git commits and agent sessions",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/git-ai-project/git-ai",
+      "repository": "https://github.com/git-ai-project/git-ai",
+      "documentation": "https://github.com/git-ai-project/git-ai#readme",
+      "install_methods": {
+        "cargo": {
+          "method": "cargo",
+          "package": "git-ai",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "cargo install --locked --git https://github.com/git-ai-project/git-ai.git --bin git-ai git-ai",
+          "update_cmd": "cargo install --locked --force --git https://github.com/git-ai-project/git-ai.git --bin git-ai git-ai",
+          "uninstall_cmd": "cargo uninstall git-ai",
+          "prereqs": [
+            "cargo",
+            "git"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "git-ai"
+        ],
+        "version_cmd": "git-ai --version"
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/git-ai-project/git-ai/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "3037",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOPFtxWw",
+        "recent_activity_date": "2026-12-03",
+        "recent_activity_url": "https://github.com/git-ai-project/git-ai/commit/a08484dd40503a9ed56897ddd2347505dc955c3c",
+        "vendor": "git-ai-project",
+        "notes": "Builds the official git-ai-project Git source with Cargo, not the unrelated crates.io git-ai package. Requires a current Rust toolchain, Git and native C/C++ build tools; Linux also needs tools for vendored OpenSSL. Put Cargo bin on PATH. Agent/IDE hooks and attribution capture require separate configuration. Source builds have no automatic release checks; use agentmgr agent update git-ai --force. Removal uninstalls the Cargo binary; any separately configured hooks should be removed using upstream guidance.",
+        "license": "Apache-2.0"
+      }
+    },
+    "entire": {
+      "id": "entire",
+      "name": "Entire CLI",
+      "description": "Captures coding-agent checkpoints and manages collaborative Git workflows",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/entireio/cli",
+      "repository": "https://github.com/entireio/cli",
+      "documentation": "https://github.com/entireio/cli#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "entireio/tap/entire",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install --cask entireio/tap/entire",
+          "update_cmd": "brew upgrade --cask entireio/tap/entire",
+          "uninstall_cmd": "brew uninstall --cask entireio/tap/entire",
+          "prereqs": [
+            "brew"
+          ],
+          "metadata": {
+            "type": "cask"
+          }
+        }
+      },
+      "detection": {
+        "executables": [
+          "entire"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/entireio/cli/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "5383",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOQyo98A",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/entireio/cli/commit/a1966955aaab05af2df4869d429de28570b76038",
+        "vendor": "entireio",
+        "notes": "Uses the upstream Homebrew cask on macOS/Linux x64 or arm64 and also installs git-remote-entire. Requires Git. Repository enablement, agent hook registration, account login, mirrors and remote hosting are separate steps. Captured checkpoints can include session and code content; choose capture and sharing settings explicitly.",
+        "license": "MIT"
+      }
+    },
+    "elizaos": {
+      "id": "elizaos",
+      "name": "ElizaOS CLI",
+      "description": "Scaffolds and runs configurable agents with tools and runtime plugins",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/elizaOS/eliza",
+      "repository": "https://github.com/elizaOS/eliza",
+      "documentation": "https://github.com/elizaOS/eliza#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@elizaos/cli",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g @elizaos/cli",
+          "update_cmd": "npm update -g @elizaos/cli",
+          "uninstall_cmd": "npm uninstall -g @elizaos/cli",
+          "global_flag": "-g",
+          "prereqs": [
+            "node",
+            "bun"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "elizaos"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/elizaOS/eliza/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "19956",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOMT5cIg",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/elizaOS/eliza/commit/adb66067fbb73fba4481a5adf5653686637f1fc2",
+        "vendor": "elizaOS",
+        "notes": "Installs the published @elizaos/cli 1.x distribution. Its executable uses a Bun shebang; install a compatible Bun runtime (the package depends on Bun 1.3.4+) and a current Node runtime for npm dependencies. Native database modules may need build tools. Configure project files, plugins, provider credentials and database access separately; runtime creation and startup are explicit commands. The repository default branch may be newer than the published CLI line.",
+        "license": "MIT"
+      }
+    },
+    "graphrag": {
+      "id": "graphrag",
+      "name": "Microsoft GraphRAG CLI",
+      "description": "Indexes documents into graph-based retrieval pipelines for agents",
+      "category": "research",
+      "tags": [
+        "agents",
+        "research"
+      ],
+      "homepage": "https://github.com/microsoft/graphrag",
+      "repository": "https://github.com/microsoft/graphrag",
+      "documentation": "https://github.com/microsoft/graphrag#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "graphrag",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install graphrag",
+          "update_cmd": "uv tool upgrade graphrag",
+          "uninstall_cmd": "uv tool uninstall graphrag",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "graphrag"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/microsoft/graphrag/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "36846",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOLmXsJQ",
+        "recent_activity_date": "2026-11-30",
+        "recent_activity_url": "https://github.com/microsoft/graphrag/commit/ad2c4f33cbb2c4b981bab7c0be23613c339b7d13",
+        "vendor": "microsoft",
+        "notes": "Requires Python 3.11–3.13 with compatible native scientific/NLP dependencies. Configure project settings, input documents, model/embedding providers and storage explicitly. Indexing can incur model charges and send selected data to providers. Initialization, data ingestion and queries are separate operations.",
+        "license": "MIT"
+      }
+    },
+    "toolhive": {
+      "id": "toolhive",
+      "name": "ToolHive CLI",
+      "description": "Discovers and runs MCP servers in managed container environments",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/stacklok/toolhive",
+      "repository": "https://github.com/stacklok/toolhive",
+      "documentation": "https://github.com/stacklok/toolhive#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "stacklok/tap/thv",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install --cask stacklok/tap/thv",
+          "update_cmd": "brew upgrade --cask stacklok/tap/thv",
+          "uninstall_cmd": "brew uninstall --cask stacklok/tap/thv",
+          "prereqs": [
+            "brew"
+          ],
+          "metadata": {
+            "type": "cask"
+          }
+        }
+      },
+      "detection": {
+        "executables": [
+          "thv"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/stacklok/toolhive/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "2369",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOOHdoXg",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/stacklok/toolhive/commit/b55fd7a54672ada2d2d1d9955db46bf572600b64",
+        "vendor": "stacklok",
+        "notes": "Uses the upstream Homebrew cask on macOS/Linux x64 or arm64. Requires a supported container runtime such as Docker or Podman. Choose server definitions, permissions, secrets and client integration explicitly. ToolHive UI manages its own CLI and can conflict with a standalone installation. Anonymous usage metrics can be disabled with thv config usage-metrics disable.",
+        "license": "Apache-2.0"
+      }
+    },
+    "mcpjungle": {
+      "id": "mcpjungle",
+      "name": "MCPJungle CLI",
+      "description": "Manages MCP server registration and discovery through a shared gateway",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/mcpjungle/MCPJungle",
+      "repository": "https://github.com/mcpjungle/MCPJungle",
+      "documentation": "https://github.com/mcpjungle/MCPJungle#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "mcpjungle/mcpjungle/mcpjungle",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install mcpjungle/mcpjungle/mcpjungle",
+          "update_cmd": "brew upgrade mcpjungle/mcpjungle/mcpjungle",
+          "uninstall_cmd": "brew uninstall mcpjungle/mcpjungle/mcpjungle",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "mcpjungle"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/mcpjungle/MCPJungle/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1646",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOOqh6UQ",
+        "recent_activity_date": "2026-11-29",
+        "recent_activity_url": "https://github.com/mcpjungle/MCPJungle/commit/632edcdd23db2825417d4a32f6a4a3b85c448263",
+        "vendor": "mcpjungle",
+        "notes": "Uses the upstream Homebrew formula for macOS/Linux x64 or arm64. Configure or deploy a gateway separately; the upstream container quickstart needs Docker Compose. Choose authentication, server definitions, access control and endpoint binding explicitly. Server registration and gateway startup are separate operations.",
+        "license": "MPL-2.0"
+      }
+    },
+    "watsonx-orchestrate": {
+      "id": "watsonx-orchestrate",
+      "name": "IBM watsonx Orchestrate ADK",
+      "description": "Develops and manages agent tools and workflows for watsonx Orchestrate",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/IBM/ibm-watsonx-orchestrate-adk",
+      "repository": "https://github.com/IBM/ibm-watsonx-orchestrate-adk",
+      "documentation": "https://github.com/IBM/ibm-watsonx-orchestrate-adk#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "ibm-watsonx-orchestrate",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install ibm-watsonx-orchestrate",
+          "update_cmd": "uv tool upgrade ibm-watsonx-orchestrate",
+          "uninstall_cmd": "uv tool uninstall ibm-watsonx-orchestrate",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "orchestrate"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/IBM/ibm-watsonx-orchestrate-adk/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "179",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOOQY3cg",
+        "recent_activity_date": "2026-10-22",
+        "recent_activity_url": "https://github.com/IBM/ibm-watsonx-orchestrate-adk/commit/724d6af901cc77548917bd9c83488abc47cc367a",
+        "vendor": "IBM",
+        "notes": "Requires Python 3.11–3.14. The ibm-watsonx-orchestrate distribution supplies orchestrate. Configure service credentials, environments, agent/tool definitions and permissions separately. Local developer services require their documented container dependencies; deployment, agent execution and evaluation are explicit operations. Optional AWS and AgentOps features need extra dependencies.",
+        "license": "MIT"
+      }
+    },
+    "tensorlake": {
+      "id": "tensorlake",
+      "name": "Tensorlake CLI",
+      "description": "Manages isolated sandboxes and durable artifacts for agent execution",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/tensorlakeai/tensorlake",
+      "repository": "https://github.com/tensorlakeai/tensorlake",
+      "documentation": "https://github.com/tensorlakeai/tensorlake#readme",
+      "install_methods": {
+        "native": {
+          "method": "native",
+          "package": "tensorlake-cli",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "curl -fsSL https://tensorlake.ai/install | TENSORLAKE_INSTALL=\"$HOME/.local\" sh -s -- --no-modify-path --yes",
+          "update_cmd": "curl -fsSL https://tensorlake.ai/install | TENSORLAKE_INSTALL=\"$HOME/.local\" sh -s -- --no-modify-path --yes",
+          "uninstall_cmd": "rm -f \"$HOME/.local/bin/tl\" \"$HOME/.local/bin/tensorlake\"",
+          "prereqs": [
+            "curl",
+            "tar"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "tl"
+        ],
+        "version_cmd": "tl --version"
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/tensorlakeai/tensorlake/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1052",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDONPu5xg",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/tensorlakeai/tensorlake/commit/f12f05fce8374159af9db172b13b5b8f4f0e18e2",
+        "vendor": "tensorlakeai",
+        "notes": "Installs the standalone Tensorlake CLI, not the Python SDK, into ~/.local/bin using the upstream checksum-verifying installer with no shell-profile modification. Supports Linux x64/arm64 and Apple silicon macOS; the current installer has no Intel macOS artifact. Ensure ~/.local/bin is on PATH. Also installs tensorlake. Configure authentication and project context separately. Sandbox/image operations can provision billable resources. No automatic release checks; use agentmgr agent update tensorlake --force. Removal deletes only the two installed executables.",
+        "license": "Apache-2.0"
+      }
+    },
+    "convex": {
+      "id": "convex",
+      "name": "Convex CLI",
+      "description": "Develops backend functions and data services for agent applications",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/convex/convex-backend",
+      "repository": "https://github.com/convex/convex-backend",
+      "documentation": "https://github.com/convex/convex-backend#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "convex",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g convex",
+          "update_cmd": "npm update -g convex",
+          "uninstall_cmd": "npm uninstall -g convex",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "convex"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/convex/convex-backend/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "12830",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOLdZc7Q",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/convex/convex-backend/commit/c55b6c25c8e4b671b0d6e4feb7523603347df554",
+        "vendor": "convex",
+        "notes": "Requires Node 22+ and npm 7+. The first-party convex distribution includes the CLI. Configure project code, authentication, deployment targets and data permissions explicitly. Development, code generation, function execution and deployment can change project files or remote state. Installation does not initialize or deploy a backend."
+      }
+    },
+    "better-auth": {
+      "id": "better-auth",
+      "name": "Better Auth CLI",
+      "description": "Generates and checks authentication schemas for agent-built applications",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/better-auth/better-auth",
+      "repository": "https://github.com/better-auth/better-auth",
+      "documentation": "https://github.com/better-auth/better-auth#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "auth",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g auth",
+          "update_cmd": "npm update -g auth",
+          "uninstall_cmd": "npm uninstall -g auth",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "better-auth"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/better-auth/better-auth/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "30993",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOL90GLQ",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/better-auth/better-auth/commit/e87420a8f01b80044bbb69c6e88bd530bc396c58",
+        "vendor": "better-auth",
+        "notes": "Uses the current first-party auth npm package, which exposes better-auth and the generic auth alias. Requires Node 22.12+ on the Node 22 line or a newer compatible runtime. Check PATH conflicts with other auth commands. Select project configuration, adapters and database permissions explicitly. Generation, migrations, account creation and project initialization can change files or databases and must be invoked separately.",
+        "license": "MIT"
+      }
+    },
+    "tursodb": {
+      "id": "tursodb",
+      "name": "Turso Database CLI",
+      "description": "Queries local Turso databases and exposes explicitly selected data through MCP",
+      "category": "research",
+      "tags": [
+        "agents",
+        "research"
+      ],
+      "homepage": "https://github.com/tursodatabase/turso",
+      "repository": "https://github.com/tursodatabase/turso",
+      "documentation": "https://github.com/tursodatabase/turso#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "turso",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install turso",
+          "update_cmd": "brew upgrade turso",
+          "uninstall_cmd": "brew uninstall turso",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "tursodb"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/tursodatabase/turso/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "25446",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOKLsOZA",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/tursodatabase/turso/commit/0a340583eabbfeaea1f64c63290f85ec62b64173",
+        "vendor": "tursodatabase",
+        "notes": "Uses the Homebrew turso formula, whose executable is tursodb. This is the local database shell, separate from the Turso cloud service CLI. Select database paths, query/write permissions and any --mcp exposure explicitly. The verified formula bottles cover Apple silicon macOS and x64/arm64 Linux; Intel macOS may require a source build. Installation does not open or expose a database.",
+        "license": "MIT"
+      }
+    },
+    "agent-lightning": {
+      "id": "agent-lightning",
+      "name": "Agent Lightning Server CLI",
+      "description": "Coordinates agent execution and control-plane services from the terminal",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/microsoft/agent-lightning",
+      "repository": "https://github.com/microsoft/agent-lightning",
+      "documentation": "https://github.com/microsoft/agent-lightning#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "agentlightning",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install agentlightning",
+          "update_cmd": "uv tool upgrade agentlightning",
+          "uninstall_cmd": "uv tool uninstall agentlightning",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "agl-server"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/microsoft/agent-lightning/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "19032",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOO9oTuQ",
+        "recent_activity_date": "2026-11-26",
+        "recent_activity_url": "https://github.com/microsoft/agent-lightning/commit/6d7f272806d0f210f6c98b32081adeccdeb343f7",
+        "vendor": "microsoft",
+        "notes": "Requires Python 3.12+. The base agentlightning package exposes agl-server and agl-controller. Configure server endpoints, storage, authentication and any Kubernetes access separately. Model runtimes, optimization workloads and GPU environments require their own dependencies and resources. Installing the package does not start services or submit workloads.",
+        "license": "MIT"
+      }
+    },
+    "vllm": {
+      "id": "vllm",
+      "name": "vLLM CLI",
+      "description": "Serves local language models behind APIs for agent inference",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/vllm-project/vllm",
+      "repository": "https://github.com/vllm-project/vllm",
+      "documentation": "https://github.com/vllm-project/vllm#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "vllm",
+          "platforms": [
+            "linux"
+          ],
+          "command": "uv tool install vllm",
+          "update_cmd": "uv tool upgrade vllm",
+          "uninstall_cmd": "uv tool uninstall vllm",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "vllm"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/vllm-project/vllm/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "98236",
+        "github_stars_checked_at": "2026-12-05T08:42:37.718889+00:00",
+        "github_repository_id": "R_kgDOI7xefg",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/vllm-project/vllm/commit/a12e661afbf633b804cdc81f69f11801eed71c94",
+        "vendor": "vllm-project",
+        "notes": "Requires Linux, Python 3.11–3.14 and a supported accelerator/runtime combination. The standard PyPI wheels target NVIDIA CUDA environments; other accelerators and CPU builds require their documented installation routes. Check upstream driver, architecture, PyTorch and memory requirements before installation. Package and model downloads can be large. Choose model access, authentication, API binding and execution resources explicitly; installation does not download model weights or start inference.",
+        "license": "Apache-2.0"
       }
     }
   }

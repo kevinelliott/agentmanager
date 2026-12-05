@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Twenty additional tools (349 total): LightRAG, Skyvern, LiteLLM, the MCP
+  Python CLI, Microsoft Conductor, HumanLayer, Coder, Git AI, Entire, ElizaOS,
+  GraphRAG, ToolHive, MCPJungle, IBM watsonx Orchestrate ADK, Tensorlake,
+  Convex, Better Auth, Turso Database, Agent Lightning and vLLM (ENGIN-12).
+  Catalog 1.0.91 preserves all 329 prior entries and updates both catalogs,
+  README, website counts and setup documentation. Verified package identities,
+  executable mappings, platform/runtime requirements and upstream evidence are
+  recorded in `docs/catalog/research-2026-12-05-engin-12.csv`.
+
 ## [1.6.0] - 2026-11-13
 
 ### Added

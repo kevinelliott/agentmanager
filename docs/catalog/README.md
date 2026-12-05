@@ -1,6 +1,6 @@
 # Catalog research and update records
 
-AgentManager ships with 329 catalog entries in catalog version 1.0.90. The
+AgentManager ships with 349 catalog entries in catalog version 1.0.91. The
 [root catalog](../../catalog.json) and [embedded catalog](../../pkg/catalog/catalog.json)
 contain the same definitions. The [supported agents table](../../README.md#supported-agents)
 lists each entry's ID and installation methods.
@@ -14,7 +14,7 @@ platforms and setup notes before installing it.
 Each research record captures the canonical GitHub repository and repository ID,
 star count and verification time, recent activity evidence, upstream installation
 source, distribution version, executable names, supported platforms and relevance.
-The ten batches below required at least 100 stars and activity within the two
+The eleven batches below required at least 100 stars and activity within the two
 months before verification. Star counts and distribution versions are snapshots.
 
 | Issue | Added | Catalog version | Evidence |
@@ -29,6 +29,7 @@ months before verification. Star counts and distribution versions are snapshots.
 | ENGIN-9 | 20 | 1.0.88 | [October 18 evaluation and MCP research](research-2026-10-18-engin-9.csv) |
 | ENGIN-10 | 20 | 1.0.89 | [October 18 runtime and workflow research](research-2026-10-18-engin-10.csv) |
 | ENGIN-11 | 20 | 1.0.90 | [December 5 agent tooling research](research-2026-12-05-engin-11.csv) |
+| ENGIN-12 | 20 | 1.0.91 | [December 5 orchestration and infrastructure research](research-2026-12-05-engin-12.csv) |
 
 Recent activity is identified as a default-branch commit or a repository push in
 the CSV. A push record does not imply that the default branch changed recently.
@@ -317,6 +318,57 @@ The ENGIN-11 batch adds agent memory, application tools and verification CLIs:
   can change files. Package installation does not register hooks, scan code,
   run agents, import sessions or expose a service.
 
+The ENGIN-12 batch adds orchestration, retrieval, MCP and agent infrastructure:
+
+- MCP Python, LightRAG and LiteLLM use uv's `with_executables_from` metadata
+  to select the main package's `cli`, `api` and `proxy` extras, respectively.
+  The base distribution remains the inventory, update and removal identity.
+  An isolated MCP install and subsequent upgrade verified that uv retains the
+  extra and its executable. Older binaries need the uv metadata support
+  described above. LightRAG storage/providers and LiteLLM routing/authentication
+  need explicit configuration before serving requests.
+- Skyvern installs the base CLI for configured remote workflows. Embedded
+  local/server modes need extra dependencies, browsers and services. GraphRAG
+  requires Python 3.11–3.13 and native scientific/NLP dependencies; choose input
+  documents, model providers and storage before indexing.
+- Microsoft Conductor installs directly from its Git source through uv, with
+  Python 3.12+ and Git. Git AI builds its official Git source with Cargo and a
+  current Rust/native toolchain. These methods avoid unrelated distributions
+  with the same names. Source methods have no automatic release checks; use
+  `agentmgr agent update conductor --force` or
+  `agentmgr agent update git-ai --force`. Configure providers and agent hooks
+  separately; a Cargo install does not run Git AI's hook installer.
+- HumanLayer uses npm `@humanlayer/cli` and optional native binaries for
+  macOS/Linux x64/arm64 or Windows x64. Configure account access and providers
+  before starting a daemon. ElizaOS uses the published `@elizaos/cli` 1.x line
+  and needs Bun on PATH; it has a Bun shebang and native database dependencies.
+  Its current source branch may be newer than the published CLI.
+- Entire and ToolHive use their upstream Homebrew casks on macOS/Linux.
+  Entire also installs `git-remote-entire`; choose repository enablement, hooks
+  and capture/sharing settings separately. ToolHive needs a container runtime
+  and can conflict with its desktop-managed CLI. Its anonymous metrics can be
+  disabled with `thv config usage-metrics disable`. MCPJungle uses its upstream
+  Homebrew formula; deploy/configure the gateway and access control separately.
+- Tensorlake installs its standalone CLI and `tl` alias into `~/.local/bin`
+  through the checksum-verifying upstream installer, without changing shell
+  profiles. Put that directory on PATH. This method supports Linux x64/arm64
+  and Apple silicon macOS; the installer has no Intel macOS artifact. The
+  Python SDK does not supply this CLI. Use
+  `agentmgr agent update tensorlake --force` for updates; sandbox/image
+  provisioning requires separate authentication and explicit commands.
+- Convex requires Node 22+. Better Auth uses the current npm `auth` package
+  and Node 22.12+; it supplies both `better-auth` and the generic `auth` alias.
+  Check command conflicts and choose project/database targets before running
+  code generation, migrations or deployment. Coder workspace provisioning and
+  IBM watsonx Orchestrate environments also require separate service setup.
+- Homebrew `turso` supplies the local `tursodb` database shell and optional MCP
+  mode. It is separate from the cloud-service CLI; current bottles cover Apple
+  silicon macOS and x64/arm64 Linux. Agent Lightning supplies `agl-server` and
+  `agl-controller` with Python 3.12+. vLLM's method targets Linux and standard
+  NVIDIA CUDA wheels with Python 3.11–3.14; verify drivers, architecture and
+  accelerator requirements upstream. Model weights, services and workloads
+  remain separate setup steps.
+
 ## Inclusion announcements
 
 The catalog update pull request records upstream announcements with links and
@@ -341,5 +393,8 @@ posting permissions.
 
 The [ENGIN-10 completion record](https://github.com/kevinelliott/agentmanager/pull/75#issuecomment-6249573388)
 preserves that historical audit. ENGIN-11 uses the actual December 3–5 window:
-its 20 new additions are the only catalog additions in that period. The
-October notices are retained as historical records and are not reposted.
+its 20 new additions were the only catalog additions in that audit. ENGIN-12
+expands the December 3–5 audit to 40 additions across ENGIN-11 and ENGIN-12,
+checking prior notices directly and retaining them without duplicates. Its
+update PR records new notices, unavailable venues and denied permissions.
+The October notices remain historical records and are not reposted.
