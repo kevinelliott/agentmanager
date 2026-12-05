@@ -1,7 +1,7 @@
 {
-  "version": "1.0.89",
+  "version": "1.0.90",
   "schema_version": 1,
-  "last_updated": "2026-10-18T11:40:16.041352+00:00",
+  "last_updated": "2026-12-05T08:03:24.031061+00:00",
   "agents": {
     "openclaude": {
       "id": "openclaude",
@@ -16103,6 +16103,1022 @@
         "vendor": "triggerdotdev",
         "notes": "The published wrapper declares Node 18.20+, but its posthog-node dependency requires Node 20.20+ on 20.x or 22.22+; use a current Node LTS runtime. The package trigger.dev supplies trigger. Configure project tasks, provider secrets and cloud/self-hosted access separately. Development workers and deployments can run tasks or allocate resources. Set TRIGGER_TELEMETRY_DISABLED to disable upstream telemetry; installation does not initialize or deploy a project.",
         "license": "Apache-2.0"
+      }
+    },
+    "mimo-code": {
+      "id": "mimo-code",
+      "name": "MiMoCode CLI",
+      "description": "Runs Xiaomi MiMo coding-agent sessions from the terminal",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/XiaomiMiMo/MiMo-Code",
+      "repository": "https://github.com/XiaomiMiMo/MiMo-Code",
+      "documentation": "https://github.com/XiaomiMiMo/MiMo-Code#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@mimo-ai/cli",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @mimo-ai/cli",
+          "update_cmd": "npm update -g @mimo-ai/cli",
+          "uninstall_cmd": "npm uninstall -g @mimo-ai/cli",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "mimo"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/XiaomiMiMo/MiMo-Code/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "13808",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOS2bABA",
+        "recent_activity_date": "2026-12-03",
+        "recent_activity_url": "https://github.com/XiaomiMiMo/MiMo-Code/commit/08a2313edb71171d2a3c2aba4ecd3286b1ebb372",
+        "vendor": "XiaomiMiMo",
+        "notes": "Requires Node 20.10+ for the npm launcher. Its postinstall best-effort downloads the native MiMoCode binary; first launch retries if absent. Published targets cover macOS/Linux/Windows x64 and arm64, with Linux musl/baseline variants. The npm version identifies the launcher, not necessarily the downloaded binary. Configure account/provider access and project permissions separately; installation does not start an agent session.",
+        "license": "MIT"
+      }
+    },
+    "jumbo": {
+      "id": "jumbo",
+      "name": "Jumbo CLI",
+      "description": "Organizes coding-agent goals, context and persistent project guidance",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/jumbocontext/cli",
+      "repository": "https://github.com/jumbocontext/cli",
+      "documentation": "https://github.com/jumbocontext/cli#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "jumbo-cli",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g jumbo-cli",
+          "update_cmd": "npm update -g jumbo-cli",
+          "uninstall_cmd": "npm uninstall -g jumbo-cli",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "jumbo"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/jumbocontext/cli/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "283",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOQjOceg",
+        "recent_activity_date": "2026-12-02",
+        "recent_activity_url": "https://github.com/jumbocontext/cli/commit/0799afad5b02af029bfbba1db79e5e52adc78c40",
+        "vendor": "jumbocontext",
+        "notes": "Use Node 22.13+ on 22.x or Node 24.x for the verified dependency floors; Ink 7 and native SQLite are stricter than the wrapper Node 18.18+ declaration. Native SQLite may need build tools. Initialize chosen projects and configure agent instructions explicitly. Goal/context commands can write repository files; installation does not initialize a workspace.",
+        "license": "AGPL-3.0"
+      }
+    },
+    "claude-mem": {
+      "id": "claude-mem",
+      "name": "Claude-Mem CLI",
+      "description": "Installs and manages persistent session memory for coding-agent harnesses",
+      "category": "research",
+      "tags": [
+        "agents",
+        "research"
+      ],
+      "homepage": "https://github.com/thedotmack/claude-mem",
+      "repository": "https://github.com/thedotmack/claude-mem",
+      "documentation": "https://github.com/thedotmack/claude-mem#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "claude-mem",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g claude-mem",
+          "update_cmd": "npm update -g claude-mem",
+          "uninstall_cmd": "npm uninstall -g claude-mem",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "claude-mem"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/thedotmack/claude-mem/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "121791",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOPng1Jw",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/thedotmack/claude-mem/commit/b1887292f0eb8026d74f7c23f32c1ca879291e70",
+        "vendor": "thedotmack",
+        "notes": "Requires Node 20.19+ on 20.x or 22.12+ and Bun 1.2.16+ for the worker runtime. Global npm installation supplies the launcher/library; run the upstream install flow separately to register hooks, configure providers and set up the worker. That flow can install Bun and start services. Anonymous analytics are on by default; claude-mem telemetry disable opts out. Cloud sync is opt-in. Installation alone does not register capture hooks.",
+        "license": "Apache-2.0"
+      }
+    },
+    "socket": {
+      "id": "socket",
+      "name": "Socket CLI",
+      "description": "Audits dependency changes and package supply-chain risks in agent projects",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/SocketDev/socket-cli",
+      "repository": "https://github.com/SocketDev/socket-cli",
+      "documentation": "https://github.com/SocketDev/socket-cli#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "socket",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g socket",
+          "update_cmd": "npm update -g socket",
+          "uninstall_cmd": "npm uninstall -g socket",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "socket"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/SocketDev/socket-cli/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "345",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOIREOSQ",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/SocketDev/socket-cli/commit/c06398d7dcb18fe78e88fdca0f86e4c5bf26679d",
+        "vendor": "SocketDev",
+        "notes": "Requires Node 18.20.8+; use a current compatible Node LTS runtime. The socket package also supplies socket-npm, socket-npx, socket-pnpm and socket-yarn wrappers. Configure account/API access and choose projects or packages explicitly. Scans can send dependency metadata to Socket. Package-manager wrapper activation and lockfile/project changes are separate operations."
+      }
+    },
+    "arcade-mcp": {
+      "id": "arcade-mcp",
+      "name": "Arcade MCP CLI",
+      "description": "Develops, tests and deploys authenticated tools for agent MCP workflows",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/ArcadeAI/arcade-mcp",
+      "repository": "https://github.com/ArcadeAI/arcade-mcp",
+      "documentation": "https://github.com/ArcadeAI/arcade-mcp#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "arcade-mcp",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install arcade-mcp",
+          "update_cmd": "uv tool upgrade arcade-mcp",
+          "uninstall_cmd": "uv tool uninstall arcade-mcp",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "arcade"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/ArcadeAI/arcade-mcp/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1114",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOLz0_AQ",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/ArcadeAI/arcade-mcp/commit/fa5caa514cd5d12f38397a42011536a7009c3d99",
+        "vendor": "ArcadeAI",
+        "notes": "Requires Python 3.10+. The arcade-mcp distribution supplies arcade and arcade-mcp; it is distinct from unrelated Arcade graphics packages. Define tool code and configure authentication, providers, permissions and optional evaluation dependencies separately. Starting servers, executing tools or deploying toolkits are explicit operations.",
+        "license": "MIT"
+      }
+    },
+    "gradio": {
+      "id": "gradio",
+      "name": "Gradio CLI",
+      "description": "Builds and serves model and agent interfaces with optional MCP exposure",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/gradio-app/gradio",
+      "repository": "https://github.com/gradio-app/gradio",
+      "documentation": "https://github.com/gradio-app/gradio#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "gradio",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install gradio",
+          "update_cmd": "uv tool upgrade gradio",
+          "uninstall_cmd": "uv tool uninstall gradio",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "gradio"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/gradio-app/gradio/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "44241",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "MDEwOlJlcG9zaXRvcnkxNjI0MDU5NjM=",
+        "recent_activity_date": "2026-12-01",
+        "recent_activity_url": "https://github.com/gradio-app/gradio/commit/e68854a38114e6cc3b02ac8729258fddc0506681",
+        "vendor": "gradio-app",
+        "notes": "Requires Python 3.10+ and compatible native dependencies. The Python gradio package supplies the CLI, distinct from the frontend npm workspace; it also installs upload_theme. Write application code and configure model providers, authentication, network binding and any MCP/share options explicitly. Installation does not start a server, publish an app or expose tools.",
+        "license": "Apache-2.0"
+      }
+    },
+    "apm": {
+      "id": "apm",
+      "name": "Microsoft Agent Package Manager",
+      "description": "Manages reusable agent instructions, skills and project dependencies",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/microsoft/apm",
+      "repository": "https://github.com/microsoft/apm",
+      "documentation": "https://github.com/microsoft/apm#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "apm-cli",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install apm-cli",
+          "update_cmd": "uv tool upgrade apm-cli",
+          "uninstall_cmd": "uv tool uninstall apm-cli",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "apm"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/microsoft/apm/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "4522",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOPyZEpQ",
+        "recent_activity_date": "2026-12-02",
+        "recent_activity_url": "https://github.com/microsoft/apm/commit/641743fbcca5d820c76b140c2317a0970650a1a4",
+        "vendor": "microsoft",
+        "notes": "Requires Python 3.11+. Use Microsoft apm-cli and its apm executable, distinct from Atom or system package tools with the same name. Configure registry/GitHub access and select project manifests explicitly. Dependency installation, agent configuration and workflow execution can write project files or run selected commands; installing the CLI does not initialize a repository.",
+        "license": "Apache-2.0"
+      }
+    },
+    "mineru": {
+      "id": "mineru",
+      "name": "MinerU CLI",
+      "description": "Extracts structured document content for agent context and retrieval pipelines",
+      "category": "research",
+      "tags": [
+        "agents",
+        "research"
+      ],
+      "homepage": "https://github.com/opendatalab/MinerU",
+      "repository": "https://github.com/opendatalab/MinerU",
+      "documentation": "https://github.com/opendatalab/MinerU#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "mineru",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install mineru",
+          "update_cmd": "uv tool upgrade mineru",
+          "uninstall_cmd": "uv tool uninstall mineru",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "mineru"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/opendatalab/MinerU/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "84749",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOLZpAvQ",
+        "recent_activity_date": "2026-12-02",
+        "recent_activity_url": "https://github.com/opendatalab/MinerU/commit/a42ef86cf9a92406685607ace87eb953891b1d16",
+        "vendor": "opendatalab",
+        "notes": "Requires Python 3.11 through 3.14 and compatible native dependencies. The base CLI and help were verified in an isolated Python 3.12 environment. Choose inputs and local/API model backends explicitly; optional Torch/full features, GPU drivers and model weights need separate setup. The package also exposes API/router/UI/model-download commands. Installation does not convert documents or start a server."
+      }
+    },
+    "basic-memory": {
+      "id": "basic-memory",
+      "name": "Basic Memory CLI",
+      "description": "Stores and retrieves durable Markdown knowledge for agent MCP clients",
+      "category": "research",
+      "tags": [
+        "agents",
+        "research"
+      ],
+      "homepage": "https://github.com/basicmachines-co/basic-memory",
+      "repository": "https://github.com/basicmachines-co/basic-memory",
+      "documentation": "https://github.com/basicmachines-co/basic-memory#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "basic-memory",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install basic-memory",
+          "update_cmd": "uv tool upgrade basic-memory",
+          "uninstall_cmd": "uv tool uninstall basic-memory",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "basic-memory"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/basicmachines-co/basic-memory/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "4839",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDONYA3wQ",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/basicmachines-co/basic-memory/commit/3a7b15366e66a7ded73f0705b28b17293a3ae65a",
+        "vendor": "basicmachines-co",
+        "notes": "Requires Python 3.12+ and compatible storage/embedding dependencies. The stable 1.0 package installs without the older prerelease flag and also supplies bm. Select projects, storage and MCP setup explicitly. Upstream auto-updates run during normal use; set auto_update=false in its configuration to disable them. BASIC_MEMORY_NO_PROMOS=1 disables promos and telemetry. Installation does not import sessions or register a client.",
+        "license": "AGPL-3.0"
+      }
+    },
+    "instructor": {
+      "id": "instructor",
+      "name": "Instructor CLI",
+      "description": "Manages structured-output development and model-backed data workflows",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/567-labs/instructor",
+      "repository": "https://github.com/567-labs/instructor",
+      "documentation": "https://github.com/567-labs/instructor#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "instructor",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install instructor",
+          "update_cmd": "uv tool upgrade instructor",
+          "uninstall_cmd": "uv tool uninstall instructor",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "instructor"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/567-labs/instructor/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "14167",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOJvT6bg",
+        "recent_activity_date": "2026-11-26",
+        "recent_activity_url": "https://github.com/567-labs/instructor/commit/b01fff4e01ecab2bdcea6ad24e795bc3f549b89d",
+        "vendor": "567-labs",
+        "notes": "Requires Python 3.10+. The instructor distribution includes its CLI and SDK; the canonical repository is 567-labs/instructor. Configure provider credentials, datasets and output destinations explicitly. Model-backed extraction, jobs or tuning can send selected data to providers; installation does not submit data or run a job.",
+        "license": "MIT"
+      }
+    },
+    "praisonai": {
+      "id": "praisonai",
+      "name": "PraisonAI CLI",
+      "description": "Builds and runs configurable multi-agent applications and workflows",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/MervinPraison/PraisonAI",
+      "repository": "https://github.com/MervinPraison/PraisonAI",
+      "documentation": "https://github.com/MervinPraison/PraisonAI#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "praisonai",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install praisonai",
+          "update_cmd": "uv tool upgrade praisonai",
+          "uninstall_cmd": "uv tool uninstall praisonai",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "praisonai"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/MervinPraison/PraisonAI/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "9859",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOLinjCA",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/MervinPraison/PraisonAI/commit/83ca459ab21e4dc8a6c3cbb41c86cd834d7d6eff",
+        "vendor": "MervinPraison",
+        "notes": "Requires Python 3.10 through 3.14. The base praisonai distribution includes its CLI and praisonaiagents; UI, API, OS endpoints and alternative framework adapters need optional dependencies. It also publishes praisonai-call and setup-conda-env. Configure workflow files, providers, tools and runtime permissions separately. Installation does not execute agents, modify a Conda environment or start an endpoint.",
+        "license": "MIT"
+      }
+    },
+    "agency-swarm": {
+      "id": "agency-swarm",
+      "name": "Agency Swarm CLI",
+      "description": "Creates and runs agent teams with shared tools and application workflows",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/VRSEN/agency-swarm",
+      "repository": "https://github.com/VRSEN/agency-swarm",
+      "documentation": "https://github.com/VRSEN/agency-swarm#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "agency-swarm",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install agency-swarm",
+          "update_cmd": "uv tool upgrade agency-swarm",
+          "uninstall_cmd": "uv tool uninstall agency-swarm",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "agency-swarm"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/VRSEN/agency-swarm/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "4647",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOKuCsfg",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/VRSEN/agency-swarm/commit/3ff9ff5b6dda198299e37b3fa45be56ff53eb95a",
+        "vendor": "VRSEN",
+        "notes": "Requires Python 3.12+. The agency-swarm distribution includes its CLI; project generation and UI/web workflows may need their own Node or application dependencies. Configure model credentials, agent/tool definitions, storage and execution permissions explicitly. Installation does not generate a project, start a team or deploy services.",
+        "license": "MIT"
+      }
+    },
+    "reflex": {
+      "id": "reflex",
+      "name": "Reflex CLI",
+      "description": "Scaffolds and serves Python interfaces for model and agent applications",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/reflex-dev/reflex",
+      "repository": "https://github.com/reflex-dev/reflex",
+      "documentation": "https://github.com/reflex-dev/reflex#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "reflex",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install reflex",
+          "update_cmd": "uv tool upgrade reflex",
+          "uninstall_cmd": "uv tool uninstall reflex",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "reflex"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/reflex-dev/reflex/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "29062",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOITROHQ",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/reflex-dev/reflex/commit/7417c3abc292b4637a0cd79190761cd04823cbaf",
+        "vendor": "reflex-dev",
+        "notes": "Requires Python 3.11+. The reflex Python distribution supplies its CLI. Project initialization can download frontend tooling and create app files; choose the target directory explicitly. Configure application code, provider access, storage and deployment separately. Installation does not initialize a project, start its server or publish an app.",
+        "license": "Apache-2.0"
+      }
+    },
+    "datasette": {
+      "id": "datasette",
+      "name": "Datasette CLI",
+      "description": "Explores SQLite datasets and serves query APIs for agent analysis",
+      "category": "research",
+      "tags": [
+        "agents",
+        "research"
+      ],
+      "homepage": "https://github.com/simonw/datasette",
+      "repository": "https://github.com/simonw/datasette",
+      "documentation": "https://github.com/simonw/datasette#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "datasette",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install datasette",
+          "update_cmd": "uv tool upgrade datasette",
+          "uninstall_cmd": "uv tool uninstall datasette",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "datasette"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/simonw/datasette/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "11788",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "MDEwOlJlcG9zaXRvcnkxMDc5MTQ0OTM=",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/simonw/datasette/commit/356ca5c0b157ca5b1a96ca9bdec5602a4a3b474f",
+        "vendor": "simonw",
+        "notes": "Requires Python 3.10+. Uses the stable Datasette distribution and CLI. Choose database files, query permissions, authentication and network binding explicitly. LLM/MCP integrations are separate plugins and are not installed by this method. Installation does not read databases, expose an API or install plugins.",
+        "license": "Apache-2.0"
+      }
+    },
+    "semgrep": {
+      "id": "semgrep",
+      "name": "Semgrep CLI",
+      "description": "Checks agent-generated changes with configurable static security rules",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/semgrep/semgrep",
+      "repository": "https://github.com/semgrep/semgrep",
+      "documentation": "https://github.com/semgrep/semgrep#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "semgrep",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install semgrep",
+          "update_cmd": "brew upgrade semgrep",
+          "uninstall_cmd": "brew uninstall semgrep",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "semgrep"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/semgrep/semgrep/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "18200",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "MDEwOlJlcG9zaXRvcnkyMjc4MDM4MTU=",
+        "recent_activity_date": "2026-12-02",
+        "recent_activity_url": "https://github.com/semgrep/semgrep/commit/f769b01a94fbe8cb4f71bc71a6590f37c0596b0a",
+        "vendor": "semgrep",
+        "notes": "Uses the macOS/Linux Homebrew CLI formula. Select repositories, rule sets, output handling and local/cloud modes explicitly. Remote rule retrieval, account features and telemetry follow upstream configuration. Installation does not scan code, upload findings or configure repository CI.",
+        "license": "LGPL-2.1"
+      }
+    },
+    "gitleaks": {
+      "id": "gitleaks",
+      "name": "Gitleaks CLI",
+      "description": "Finds credentials in working trees and history before agent changes are shared",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/gitleaks/gitleaks",
+      "repository": "https://github.com/gitleaks/gitleaks",
+      "documentation": "https://github.com/gitleaks/gitleaks#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "gitleaks",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install gitleaks",
+          "update_cmd": "brew upgrade gitleaks",
+          "uninstall_cmd": "brew uninstall gitleaks",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "gitleaks"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/gitleaks/gitleaks/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "31557",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "MDEwOlJlcG9zaXRvcnkxMTkxOTAxODc=",
+        "recent_activity_date": "2026-10-23",
+        "recent_activity_url": "https://github.com/gitleaks/gitleaks/commit/5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
+        "vendor": "gitleaks",
+        "notes": "Uses the macOS/Linux Homebrew formula. Choose scan paths/history and reporting/redaction settings explicitly; reports can contain matched secret material. Installing the CLI does not scan repositories, alter Git history or register hooks.",
+        "license": "MIT"
+      }
+    },
+    "prek": {
+      "id": "prek",
+      "name": "prek CLI",
+      "description": "Runs reusable pre-commit quality checks for coding-agent changes",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/j178/prek",
+      "repository": "https://github.com/j178/prek",
+      "documentation": "https://github.com/j178/prek#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "prek",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install prek",
+          "update_cmd": "brew upgrade prek",
+          "uninstall_cmd": "brew uninstall prek",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "prek"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/j178/prek/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "8901",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOM8kB-w",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/j178/prek/commit/b64f1c7963952c6b9b8a932fec04615ed60de573",
+        "vendor": "j178",
+        "notes": "Uses the macOS/Linux Homebrew formula. Configure a chosen repository and its hook definitions separately. Running checks can execute configured third-party hook commands and change files; registering Git hooks is an explicit step. Installation does not install repository hooks or run checks.",
+        "license": "MIT"
+      }
+    },
+    "ty": {
+      "id": "ty",
+      "name": "ty Python Type Checker",
+      "description": "Provides fast Python type diagnostics for agent verification loops",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/astral-sh/ty",
+      "repository": "https://github.com/astral-sh/ty",
+      "documentation": "https://github.com/astral-sh/ty#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "ty",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install ty",
+          "update_cmd": "brew upgrade ty",
+          "uninstall_cmd": "brew uninstall ty",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "ty"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/astral-sh/ty/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "20532",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOOje-Bg",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/astral-sh/ty/commit/540d14e838b1dab1d098e40892816699bf9b33d4",
+        "vendor": "astral-sh",
+        "notes": "Uses the macOS/Linux Homebrew formula. The verified Homebrew version can differ from the PyPI release. Select project paths, Python environment and type-check configuration explicitly. Installation does not check or modify a repository.",
+        "license": "MIT"
+      }
+    },
+    "vet": {
+      "id": "vet",
+      "name": "SafeDep vet CLI",
+      "description": "Analyzes dependency risk and supply-chain threats in agent-built projects",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/safedep/vet",
+      "repository": "https://github.com/safedep/vet",
+      "documentation": "https://github.com/safedep/vet#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "vet",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install vet",
+          "update_cmd": "brew upgrade vet",
+          "uninstall_cmd": "brew uninstall vet",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "vet"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/safedep/vet/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1126",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOIsfxQw",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/safedep/vet/commit/c005ff7eea149de1c409be9298a4a8200150f117",
+        "vendor": "safedep",
+        "notes": "Uses the macOS/Linux Homebrew formula and vet executable, distinct from go vet. Select manifests, policy, scan paths and any cloud/malware-analysis integrations explicitly. Service-backed analysis may send selected package/dependency metadata to configured services; installation does not run scans or upload project data.",
+        "license": "Apache-2.0"
+      }
+    },
+    "ruff": {
+      "id": "ruff",
+      "name": "Ruff CLI",
+      "description": "Lints and formats Python changes in coding-agent verification workflows",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/astral-sh/ruff",
+      "repository": "https://github.com/astral-sh/ruff",
+      "documentation": "https://github.com/astral-sh/ruff#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "ruff",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install ruff",
+          "update_cmd": "brew upgrade ruff",
+          "uninstall_cmd": "brew uninstall ruff",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "ruff"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/astral-sh/ruff/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "51813",
+        "github_stars_checked_at": "2026-12-05T08:03:24.031061+00:00",
+        "github_repository_id": "R_kgDOHy0BzQ",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/astral-sh/ruff/commit/66dcf72161d28e48e95e5d0106364d449231d265",
+        "vendor": "astral-sh",
+        "notes": "Uses the macOS/Linux Homebrew formula. Select project configuration and paths explicitly. Linting, formatting, auto-fixes and Git/editor hook installation are separate operations; installation does not inspect or modify a project.",
+        "license": "MIT"
       }
     }
   }
