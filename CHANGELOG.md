@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Twenty additional tools (329 total): MiMoCode, Jumbo, Claude-Mem, Socket,
+  Arcade MCP, Gradio, Microsoft APM, MinerU, Basic Memory, Instructor,
+  PraisonAI, Agency Swarm, Reflex, Datasette, Semgrep, Gitleaks, prek, ty,
+  SafeDep vet and Ruff (ENGIN-11). Catalog 1.0.90 preserves all 309 prior
+  entries and synchronizes both catalogs, README, website counts and setup
+  documentation. Distribution/executable mappings, runtime/platform limits
+  and upstream evidence are recorded in
+  `docs/catalog/research-2026-12-05-engin-11.csv`. Setup notes cover native
+  downloads, memory/worker configuration, telemetry and explicit quality gates.
+
 - **Desktop window for the helper, on every platform.** The tray helper now
   has one web-based interface, embedded in the binary and served only on
   loopback: installed agents, available updates, a searchable catalog with

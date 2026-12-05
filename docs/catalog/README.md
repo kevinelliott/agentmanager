@@ -1,6 +1,6 @@
 # Catalog research and update records
 
-AgentManager ships with 309 catalog entries in catalog version 1.0.89. The
+AgentManager ships with 329 catalog entries in catalog version 1.0.90. The
 [root catalog](../../catalog.json) and [embedded catalog](../../pkg/catalog/catalog.json)
 contain the same definitions. The [supported agents table](../../README.md#supported-agents)
 lists each entry's ID and installation methods.
@@ -14,7 +14,7 @@ platforms and setup notes before installing it.
 Each research record captures the canonical GitHub repository and repository ID,
 star count and verification time, recent activity evidence, upstream installation
 source, distribution version, executable names, supported platforms and relevance.
-The nine batches below required at least 100 stars and activity within the two
+The ten batches below required at least 100 stars and activity within the two
 months before verification. Star counts and distribution versions are snapshots.
 
 | Issue | Added | Catalog version | Evidence |
@@ -28,6 +28,7 @@ months before verification. Star counts and distribution versions are snapshots.
 | ENGIN-8 | 20 | 1.0.87 | [October 18 MCP and CLI research](research-2026-10-18-engin-8.csv) |
 | ENGIN-9 | 20 | 1.0.88 | [October 18 evaluation and MCP research](research-2026-10-18-engin-9.csv) |
 | ENGIN-10 | 20 | 1.0.89 | [October 18 runtime and workflow research](research-2026-10-18-engin-10.csv) |
+| ENGIN-11 | 20 | 1.0.90 | [December 5 agent tooling research](research-2026-12-05-engin-11.csv) |
 
 Recent activity is identified as a default-branch commit or a repository push in
 the CSV. A push record does not imply that the default branch changed recently.
@@ -275,6 +276,47 @@ The ENGIN-10 batch adds agent runtimes, compute, memory and workflow tools:
   integrations and stacks also require explicit configuration. Package
   installation does not run agent tasks, pull models or provision compute.
 
+The ENGIN-11 batch adds agent memory, application tools and verification CLIs:
+
+- MiMoCode uses npm `@mimo-ai/cli` and `mimo`. Its launcher downloads the native
+  binary during postinstall or first launch on supported x64/arm64 platforms;
+  the npm version identifies the launcher. Jumbo uses `jumbo-cli`; its Ink and
+  native SQLite dependencies require a newer runtime than its wrapper declares.
+  Node 22.13+ on 22.x or 24.x meets the verified floors; native builds may need
+  compiler tooling. Initialize projects and agent instructions separately.
+- Claude-Mem's global npm package supplies its launcher/library. The explicit
+  install flow registers hooks and sets up its Bun worker and providers; it
+  can install Bun and start services. Anonymous analytics are on by default;
+  `claude-mem telemetry disable` opts out. Cloud sync is opt-in. Basic Memory
+  1.0 installs without the older prerelease flag. Configure projects and MCP
+  clients separately; `auto_update=false` disables its own updates and
+  `BASIC_MEMORY_NO_PROMOS=1` disables promos and telemetry.
+- Microsoft Agent Package Manager uses `apm-cli` and `apm`, distinct from
+  unrelated package tools. Arcade MCP uses `arcade-mcp` and `arcade`, also
+  supplying `arcade-mcp`. Instructor's canonical source is now
+  `567-labs/instructor`. PraisonAI installs its base CLI and agent dependency;
+  optional web/API/UI endpoints and framework adapters need separate extras.
+- MinerU requires Python 3.11–3.14 and compatible native dependencies. An
+  isolated Python 3.12 install verified its base CLI/help. Select document
+  inputs, local/API backends, optional model features and weights explicitly.
+  Agency Swarm requires Python 3.12+; agent/tool definitions, provider access
+  and optional project/UI dependencies are separate setup steps.
+- Gradio and Reflex provide application CLIs, not preconfigured agent apps.
+  Select application code, provider credentials, authentication and network
+  binding before starting or sharing a server. Reflex initialization can
+  download frontend tooling and create files. Datasette installs its stable
+  SQLite exploration/query API CLI; LLM/MCP integrations are separate plugins.
+- Socket uses npm `socket` and publishes additional package-manager wrappers.
+  Select account/project scope and dependencies explicitly; service-backed
+  scans can send package metadata. Semgrep, SafeDep vet and Gitleaks provide
+  security checks for agent-generated changes. Select rules, scan scope,
+  reporting/redaction and any remote analysis before running them.
+- Ruff, ty and prek provide lint, format, type and hook verification. Their
+  methods and the security formulas target macOS/Linux Homebrew platforms.
+  Hook execution can run configured third-party commands; fixes/formatting
+  can change files. Package installation does not register hooks, scan code,
+  run agents, import sessions or expose a service.
+
 ## Inclusion announcements
 
 The catalog update pull request records upstream announcements with links and
@@ -292,7 +334,12 @@ covers 84 additions. The [ENGIN-6 record](https://github.com/kevinelliott/agentm
 covers 104 additions. The [ENGIN-7 record](https://github.com/kevinelliott/agentmanager/pull/72#issuecomment-6248707616)
 covers 124 additions. The [ENGIN-8 record](https://github.com/kevinelliott/agentmanager/pull/73#issuecomment-6248942295)
 covers 144 additions. The [ENGIN-9 record](https://github.com/kevinelliott/agentmanager/pull/74#issuecomment-6249319742)
-covers 164 additions. The ENGIN-10 update expands the audit to 184 additions
+covers 164 additions. The ENGIN-10 update expanded the October audit to 184 additions
 across ENGIN-2 through ENGIN-10, preserving existing notices without duplicates.
 The update PR records new announcements, unsuitable venues and any denied
 posting permissions.
+
+The [ENGIN-10 completion record](https://github.com/kevinelliott/agentmanager/pull/75#issuecomment-6249573388)
+preserves that historical audit. ENGIN-11 uses the actual December 3–5 window:
+its 20 new additions are the only catalog additions in that period. The
+October notices are retained as historical records and are not reposted.
