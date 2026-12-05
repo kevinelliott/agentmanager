@@ -351,7 +351,9 @@ The ENGIN-12 batch adds orchestration, retrieval, MCP and agent infrastructure:
   Homebrew formula; deploy/configure the gateway and access control separately.
 - Tensorlake installs its standalone CLI and `tl` alias into `~/.local/bin`
   through the checksum-verifying upstream installer, without changing shell
-  profiles. Put that directory on PATH. This method supports Linux x64/arm64
+  profiles. Downloads must succeed before the temporary installer runs, and
+  temporary files are cleaned up after success or failure. Put that directory
+  on PATH. This method supports Linux x64/arm64
   and Apple silicon macOS; the installer has no Intel macOS artifact. The
   Python SDK does not supply this CLI. Use
   `agentmgr agent update tensorlake --force` for updates; sandbox/image

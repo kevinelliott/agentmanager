@@ -17865,8 +17865,8 @@
             "darwin",
             "linux"
           ],
-          "command": "curl -fsSL https://tensorlake.ai/install | TENSORLAKE_INSTALL=\"$HOME/.local\" sh -s -- --no-modify-path --yes",
-          "update_cmd": "curl -fsSL https://tensorlake.ai/install | TENSORLAKE_INSTALL=\"$HOME/.local\" sh -s -- --no-modify-path --yes",
+          "command": "sh -c 'set -eu\ntensorlake_installer=$(mktemp)\ntrap '\"'\"'rm -f \"$tensorlake_installer\"'\"'\"' EXIT\ncurl -fsSL https://tensorlake.ai/install -o \"$tensorlake_installer\"\nTENSORLAKE_INSTALL=\"$HOME/.local\" sh \"$tensorlake_installer\" --no-modify-path --yes'",
+          "update_cmd": "sh -c 'set -eu\ntensorlake_installer=$(mktemp)\ntrap '\"'\"'rm -f \"$tensorlake_installer\"'\"'\"' EXIT\ncurl -fsSL https://tensorlake.ai/install -o \"$tensorlake_installer\"\nTENSORLAKE_INSTALL=\"$HOME/.local\" sh \"$tensorlake_installer\" --no-modify-path --yes'",
           "uninstall_cmd": "rm -f \"$HOME/.local/bin/tl\" \"$HOME/.local/bin/tensorlake\"",
           "prereqs": [
             "curl",
@@ -17892,7 +17892,7 @@
         "recent_activity_date": "2026-12-04",
         "recent_activity_url": "https://github.com/tensorlakeai/tensorlake/commit/f12f05fce8374159af9db172b13b5b8f4f0e18e2",
         "vendor": "tensorlakeai",
-        "notes": "Installs the standalone Tensorlake CLI, not the Python SDK, into ~/.local/bin using the upstream checksum-verifying installer with no shell-profile modification. Supports Linux x64/arm64 and Apple silicon macOS; the current installer has no Intel macOS artifact. Ensure ~/.local/bin is on PATH. Also installs tensorlake. Configure authentication and project context separately. Sandbox/image operations can provision billable resources. No automatic release checks; use agentmgr agent update tensorlake --force. Removal deletes only the two installed executables.",
+        "notes": "Installs the standalone Tensorlake CLI, not the Python SDK, into ~/.local/bin using the upstream checksum-verifying installer with no shell-profile modification. Supports Linux x64/arm64 and Apple silicon macOS; the current installer has no Intel macOS artifact. Ensure ~/.local/bin is on PATH. Also installs tensorlake. Configure authentication and project context separately. Sandbox/image operations can provision billable resources. No automatic release checks; use agentmgr agent update tensorlake --force. Removal deletes only the two installed executables. Downloads must succeed before the temporary installer runs; temporary files are removed on success or failure.",
         "license": "Apache-2.0"
       }
     },
