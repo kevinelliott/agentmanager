@@ -442,8 +442,9 @@ distribution versions, executable names and platform limits.
   in `~/.local/bin`. Configure its local or Kubernetes backend separately.
   ActPlane uses Cargo on Linux and needs a compatible kernel for eBPF
   policy enforcement. Use a forced update for either tool.
-- OpenCodex, Agent Swarm and their terminal integrations have Bun runtime
-  requirements. Agent Swarm onboarding and ADHDev remote access are separate
+- Agent Swarm requires Bun. Claude Code Tools supplies session utilities
+  and aliases that can overlap other installations. Agent Swarm onboarding
+  and ADHDev remote access are separate
   operations. See the entry notes for Node version and platform requirements.
 - HOL Guard and Tracekit supply local policy and trace commands. Choose
   capture scope and configure hooks explicitly. Codex Infinity is a
