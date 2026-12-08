@@ -1,6 +1,6 @@
 # Catalog research and update records
 
-AgentManager ships with 389 catalog entries in catalog version 1.0.93. The
+AgentManager ships with 409 catalog entries in catalog version 1.0.94. The
 [root catalog](../../catalog.json) and [embedded catalog](../../pkg/catalog/catalog.json)
 contain the same definitions. The [supported agents table](../../README.md#supported-agents)
 lists each entry's ID and installation methods.
@@ -31,6 +31,7 @@ The batches below required at least 100 stars and recent upstream activity. Star
 | ENGIN-12 | 20 | 1.0.91 | [December 5 orchestration and infrastructure research](research-2026-12-05-engin-12.csv) |
 | ENGIN-13 | 20 | 1.0.92 | [December 8 terminal tool research](research-2026-12-08-engin-13.csv) |
 | ENGIN-14 | 20 | 1.0.93 | [December 8 follow-up terminal tool research](research-2026-12-08-engin-14.csv) |
+| December 8 terminal tools | 20 | 1.0.94 | [Terminal tools research](research-2026-12-08-terminal-tools.csv) |
 
 Recent activity is identified as a default-branch commit or a repository push in
 the CSV. A push record does not imply that the default branch changed recently.
@@ -415,6 +416,22 @@ and evidence for the actual terminal distribution.
   uses published macOS arm64 and Linux x64 wheels and needs tmux plus a
   supported agent CLI. Follow each entry's setup notes for model credentials,
   native dependencies and optional remote access.
+
+Catalog 1.0.94 adds 20 more terminal tools selected for popularity and
+default-branch activity since November 1. The research CSV records GitHub
+stars, repository creation dates and package or release evidence.
+
+- Multica, Ordewell, LoopTroop, CLIDeck, Open Walnut, MulmoTerminal and
+  GridBash manage or present coding-agent sessions. Install the agent
+  backends and choose workspace, daemon and remote-access settings separately.
+- BrowserSkill's CLI needs its companion browser extension. Ante and
+  BrowserSkill use their upstream installers. Ensure `~/.local/bin` is on
+  PATH. Use a forced update for these tools and the Go-installed Numbat CLI.
+  Numbat hook setup and AgentSight tracing require separate configuration.
+- Oh My Agent needs Bun. RPI and GridBash use npm launchers for native
+  platform binaries. Check each entry's runtime and platform notes before
+  installing. Vibepod requires a container runtime, and Flameox profiling
+  backends can have separate dependencies.
 
 ## Inclusion announcements
 

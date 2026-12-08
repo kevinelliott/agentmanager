@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added 20 recently active terminal tools for coding agents, session
+  orchestration, browser workflows and observability. Catalog 1.0.94
+  contains 409 entries. Updated the README, website and research notes.
+
 - Added 20 recently active terminal tools for coding agents, isolated
   workspaces, session management and reviews (ENGIN-14). Catalog 1.0.93
   contains 389 entries. Updated the README, website and research notes.
