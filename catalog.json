@@ -1,7 +1,7 @@
 {
   "version": "1.0.95",
   "schema_version": 1,
-  "last_updated": "2026-12-08T08:15:29.284678+00:00",
+  "last_updated": "2026-12-08T08:19:47.853817+00:00",
   "agents": {
     "openclaude": {
       "id": "openclaude",
@@ -21261,7 +21261,7 @@
       },
       "metadata": {
         "github_stars": "15124",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOR1BXBQ",
         "recent_activity_date": "2026-12-07",
         "recent_activity_url": "https://github.com/google/ax/commit/10cf9b0c675686b8af5061f0d9545a32b2648e23",
@@ -21270,54 +21270,54 @@
         "license": "Apache-2.0"
       }
     },
-    "claude-code-tools": {
-      "id": "claude-code-tools",
-      "name": "Claude Code Tools",
-      "description": "Provides terminal utilities for repairing and operating coding-agent sessions",
+    "github-agentic-workflows": {
+      "id": "github-agentic-workflows",
+      "name": "GitHub Agentic Workflows CLI",
+      "description": "Authors and compiles coding-agent workflows for GitHub Actions",
       "category": "coding",
       "tags": [
         "agents",
         "coding"
       ],
-      "homepage": "https://github.com/pchalasani/claude-code-tools",
-      "repository": "https://github.com/pchalasani/claude-code-tools",
-      "documentation": "https://github.com/pchalasani/claude-code-tools#readme",
+      "homepage": "https://github.com/github/gh-aw",
+      "repository": "https://github.com/github/gh-aw",
+      "documentation": "https://github.com/github/gh-aw#readme",
       "install_methods": {
-        "uv": {
-          "method": "uv",
-          "package": "claude-code-tools",
+        "native": {
+          "method": "native",
+          "package": "gh-aw",
           "platforms": [
             "darwin",
-            "linux",
-            "windows"
+            "linux"
           ],
-          "command": "uv tool install claude-code-tools",
-          "update_cmd": "uv tool upgrade claude-code-tools",
-          "uninstall_cmd": "uv tool uninstall claude-code-tools",
+          "command": "sh -c 'set -eu\ncase \"$(uname -s)\" in Darwin) os=darwin ;; Linux) os=linux ;; *) exit 1 ;; esac\ncase \"$(uname -m)\" in x86_64|amd64) arch=amd64 ;; arm64|aarch64) arch=arm64 ;; *) exit 1 ;; esac\nasset=\"$os-$arch\"\ntmp=$(mktemp -d)\ntrap \"rm -rf \\\"$tmp\\\"\" EXIT\ngh release download --repo github/gh-aw --pattern \"$asset\" --pattern checksums.txt --dir \"$tmp\"\nexpected=$(awk -v asset=\"$asset\" '\"'\"'$2 == asset { print $1 }'\"'\"' \"$tmp/checksums.txt\")\ntest -n \"$expected\"\nif command -v sha256sum >/dev/null 2>&1; then\n  actual=$(sha256sum \"$tmp/$asset\")\nelse\n  actual=$(shasum -a 256 \"$tmp/$asset\")\nfi\ntest \"${actual%% *}\" = \"$expected\"\nmkdir -p \"$HOME/.local/bin\"\ninstall -m 755 \"$tmp/$asset\" \"$HOME/.local/bin/gh-aw\"'",
+          "update_cmd": "sh -c 'set -eu\ncase \"$(uname -s)\" in Darwin) os=darwin ;; Linux) os=linux ;; *) exit 1 ;; esac\ncase \"$(uname -m)\" in x86_64|amd64) arch=amd64 ;; arm64|aarch64) arch=arm64 ;; *) exit 1 ;; esac\nasset=\"$os-$arch\"\ntmp=$(mktemp -d)\ntrap \"rm -rf \\\"$tmp\\\"\" EXIT\ngh release download --repo github/gh-aw --pattern \"$asset\" --pattern checksums.txt --dir \"$tmp\"\nexpected=$(awk -v asset=\"$asset\" '\"'\"'$2 == asset { print $1 }'\"'\"' \"$tmp/checksums.txt\")\ntest -n \"$expected\"\nif command -v sha256sum >/dev/null 2>&1; then\n  actual=$(sha256sum \"$tmp/$asset\")\nelse\n  actual=$(shasum -a 256 \"$tmp/$asset\")\nfi\ntest \"${actual%% *}\" = \"$expected\"\nmkdir -p \"$HOME/.local/bin\"\ninstall -m 755 \"$tmp/$asset\" \"$HOME/.local/bin/gh-aw\"'",
+          "uninstall_cmd": "rm -f \"$HOME/.local/bin/gh-aw\"",
           "prereqs": [
-            "uv"
+            "gh",
+            "sh"
           ]
         }
       },
       "detection": {
         "executables": [
-          "fix-session"
+          "gh-aw"
         ],
-        "version_cmd": ""
+        "version_cmd": "gh-aw version"
       },
       "changelog": {
         "type": "github_releases",
-        "url": "https://api.github.com/repos/pchalasani/claude-code-tools/releases",
+        "url": "https://api.github.com/repos/github/gh-aw/releases",
         "file_format": "markdown"
       },
       "metadata": {
-        "github_stars": "2044",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
-        "github_repository_id": "R_kgDOPVm2cQ",
-        "recent_activity_date": "2026-12-06",
-        "recent_activity_url": "https://github.com/pchalasani/claude-code-tools/commit/98720d6cddd5503de57c71e5c2bd42d4beb4f757",
-        "vendor": "pchalasani",
-        "notes": "Requires Python 3.11 or newer. AgentManager identifies the package by fix-session. The wheel also supplies tmux-cli, codex-workflows and aliases such as amux and aichat, which can conflict with other installations. Review the selected session and back it up before editing.",
+        "github_stars": "5805",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
+        "github_repository_id": "R_kgDOPc1QRw",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/github/gh-aw/commit/bad9b89e5d8499e52e2ee296f24da027ee996dc2",
+        "vendor": "github",
+        "notes": "Installs the official standalone gh-aw binary on macOS or Linux x64 and arm64 and checks its release checksum. Put ~/.local/bin on PATH. GitHub operations require gh and authentication. Choose repository permissions and review workflows before running them. Use a forced update for new releases.",
         "license": "MIT"
       }
     },
@@ -21364,7 +21364,7 @@
       },
       "metadata": {
         "github_stars": "1186",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOQr3TmQ",
         "recent_activity_date": "2026-12-08",
         "recent_activity_url": "https://github.com/desplega-ai/agent-swarm/commit/1893578ead5ddc21fe544ebef6c8f89ec9d857c9",
@@ -21416,7 +21416,7 @@
       },
       "metadata": {
         "github_stars": "1963",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOTYdpZg",
         "recent_activity_date": "2026-12-06",
         "recent_activity_url": "https://github.com/Get-Concord-AI/concord-mcp/commit/b23318ad48ec565d6ff7e2caccca2fcebad1a1ed",
@@ -21467,7 +21467,7 @@
       },
       "metadata": {
         "github_stars": "1145",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDORzZriw",
         "recent_activity_date": "2026-12-08",
         "recent_activity_url": "https://github.com/hashgraph-online/hol-guard/commit/fec53a95bcba74ddb79cb61c044915de23da795f",
@@ -21518,7 +21518,7 @@
       },
       "metadata": {
         "github_stars": "1014",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOUsvuUg",
         "recent_activity_date": "2026-12-07",
         "recent_activity_url": "https://github.com/Cygnux-Labs/Tracekit/commit/c5b93307b4d5f211e959ef16013085abd7bb9067",
@@ -21569,7 +21569,7 @@
       },
       "metadata": {
         "github_stars": "533",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOSxoQDA",
         "recent_activity_date": "2026-12-07",
         "recent_activity_url": "https://github.com/razzant/claudexor/commit/ebd7b77fe14946363a13786070c5209d7274d7a5",
@@ -21620,7 +21620,7 @@
       },
       "metadata": {
         "github_stars": "485",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOSs8xWA",
         "recent_activity_date": "2026-12-07",
         "recent_activity_url": "https://github.com/Dodaios/Dodaios/commit/0875b0fac8f1290bb4467c5a2293dd96df7fe35c",
@@ -21671,7 +21671,7 @@
       },
       "metadata": {
         "github_stars": "371",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOJdRgeg",
         "recent_activity_date": "2026-12-06",
         "recent_activity_url": "https://github.com/localixai/localix-cli/commit/d89cff0d1ccb39b336997841762d7eaaf49673d1",
@@ -21723,7 +21723,7 @@
       },
       "metadata": {
         "github_stars": "305",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOQMNmVw",
         "recent_activity_date": "2026-11-03",
         "recent_activity_url": "https://github.com/minmaxflow/mini-kode/commit/147ee04f57f0346773d053fd2abac0c64a9fbbc9",
@@ -21775,7 +21775,7 @@
       },
       "metadata": {
         "github_stars": "262",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOR5Y0RQ",
         "recent_activity_date": "2026-11-27",
         "recent_activity_url": "https://github.com/Keesan12/martin-loop/commit/ddbac03d1ab9c54eaf30432c1bf5cb863cbe4423",
@@ -21826,7 +21826,7 @@
       },
       "metadata": {
         "github_stars": "183",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDORjp2jw",
         "recent_activity_date": "2026-11-18",
         "recent_activity_url": "https://github.com/oxgeneral/ORCH/commit/91bdcf08b81b7b05f524f4c60b7c87ae3ca5e348",
@@ -21877,7 +21877,7 @@
       },
       "metadata": {
         "github_stars": "157",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOSZTffA",
         "recent_activity_date": "2026-11-18",
         "recent_activity_url": "https://github.com/GhabiX/SpineCodex/commit/d90a466a10c7b8c3ca492a827222b164bd78af52",
@@ -21928,7 +21928,7 @@
       },
       "metadata": {
         "github_stars": "156",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOSQYkzQ",
         "recent_activity_date": "2026-12-08",
         "recent_activity_url": "https://github.com/dmae97/omk/commit/7a3d1a1a13373e48e82a98b53f445c57e983d02d",
@@ -21979,7 +21979,7 @@
       },
       "metadata": {
         "github_stars": "148",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDORqEdSQ",
         "recent_activity_date": "2026-11-22",
         "recent_activity_url": "https://github.com/tetsuo-ai/agenc-core/commit/0e2fbf2d5f680396d4dda40bdc9fdd5737393db9",
@@ -22029,7 +22029,7 @@
       },
       "metadata": {
         "github_stars": "142",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOTDowNA",
         "recent_activity_date": "2026-11-09",
         "recent_activity_url": "https://github.com/Menfre01/waveloom/commit/583c817cce12be1fb1b748289d56981c0a96789e",
@@ -22078,7 +22078,7 @@
       },
       "metadata": {
         "github_stars": "117",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOSlV30g",
         "recent_activity_date": "2026-11-26",
         "recent_activity_url": "https://github.com/eunomia-bpf/ActPlane/commit/3f936985128696cfbcaed49a3c450fd5bdb222e7",
@@ -22130,7 +22130,7 @@
       },
       "metadata": {
         "github_stars": "116",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOST1r2w",
         "recent_activity_date": "2026-12-07",
         "recent_activity_url": "https://github.com/mertkayacs/reevesagents/commit/c144598b21ef0e454271f118fafe5fe64c8e6ecc",
@@ -22181,7 +22181,7 @@
       },
       "metadata": {
         "github_stars": "104",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDOQEjQ1g",
         "recent_activity_date": "2026-11-29",
         "recent_activity_url": "https://github.com/lee101/codex-infinity/commit/d73f8f24e67b7e890aec4a1e6e5a5963101a4b25",
@@ -22233,7 +22233,7 @@
       },
       "metadata": {
         "github_stars": "127",
-        "github_stars_checked_at": "2026-12-08T08:15:29.284678+00:00",
+        "github_stars_checked_at": "2026-12-08T08:19:47.853817+00:00",
         "github_repository_id": "R_kgDORpo2Xw",
         "recent_activity_date": "2026-12-08",
         "recent_activity_url": "https://github.com/vilmire/adhdev/commit/f4509aaeb4f59f96d65152b1a10057251d03bdbb",

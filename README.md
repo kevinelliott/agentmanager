@@ -368,7 +368,6 @@ verification sources and installation/setup limits.
 | Claude Code Log | `claude-code-log` | uv |
 | Claude Code Router | `claude-code-router` | brew, npm, npx |
 | Claude Code Templates | `claude-code-templates` | npm |
-| Claude Code Tools | `claude-code-tools` | uv |
 | Claude Replay | `claude-replay` | npm |
 | Claude Squad | `claude-squad` | brew, native |
 | Claude-Codex Bridge | `claude-codex-bridge` | npm, npx |
@@ -458,6 +457,7 @@ verification sources and installation/setup limits.
 | Gentle Shell | `gentle-shell` | npm |
 | Git AI CLI | `git-ai` | cargo |
 | GitAgent CLI | `gitagent` | npm |
+| GitHub Agentic Workflows CLI | `github-agentic-workflows` | native |
 | GitHub Copilot CLI | `copilot-cli` | brew, npm, winget |
 | GitHub MCP Server | `github-mcp` | brew |
 | GitIngest | `gitingest` | uv |
