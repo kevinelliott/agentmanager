@@ -1,6 +1,6 @@
 # Catalog research and update records
 
-AgentManager ships with 349 catalog entries in catalog version 1.0.91. The
+AgentManager ships with 369 catalog entries in catalog version 1.0.92. The
 [root catalog](../../catalog.json) and [embedded catalog](../../pkg/catalog/catalog.json)
 contain the same definitions. The [supported agents table](../../README.md#supported-agents)
 lists each entry's ID and installation methods.
@@ -14,8 +14,7 @@ platforms and setup notes before installing it.
 Each research record captures the canonical GitHub repository and repository ID,
 star count and verification time, recent activity evidence, upstream installation
 source, distribution version, executable names, supported platforms and relevance.
-The eleven batches below required at least 100 stars and activity within the two
-months before verification. Star counts and distribution versions are snapshots.
+The batches below required at least 100 stars and recent upstream activity. Star counts and distribution versions are snapshots.
 
 | Issue | Added | Catalog version | Evidence |
 |-------|-------|-----------------|----------|
@@ -30,6 +29,7 @@ months before verification. Star counts and distribution versions are snapshots.
 | ENGIN-10 | 20 | 1.0.89 | [October 18 runtime and workflow research](research-2026-10-18-engin-10.csv) |
 | ENGIN-11 | 20 | 1.0.90 | [December 5 agent tooling research](research-2026-12-05-engin-11.csv) |
 | ENGIN-12 | 20 | 1.0.91 | [December 5 orchestration and infrastructure research](research-2026-12-05-engin-12.csv) |
+| ENGIN-13 | 20 | 1.0.92 | [December 8 terminal tool research](research-2026-12-08-engin-13.csv) |
 
 Recent activity is identified as a default-branch commit or a repository push in
 the CSV. A push record does not imply that the default branch changed recently.
@@ -370,6 +370,32 @@ The ENGIN-12 batch adds orchestration, retrieval, MCP and agent infrastructure:
   NVIDIA CUDA wheels with Python 3.11–3.14; verify drivers, architecture and
   accelerator requirements upstream. Model weights, services and workloads
   remain separate setup steps.
+
+The ENGIN-13 batch prioritizes GitHub stars among recently active terminal
+tools. Every selection had a default-branch commit since November 1, 2026.
+The research CSV records the repository creation date and star count alongside
+the pinned activity and package evidence.
+
+- Paseo, Paradev, Codync Host and Happier manage coding-agent sessions.
+  Configure the host or daemon, client access and supported agent CLIs before
+  launching sessions. Paradev also installs the legacy Superset executable
+  names.
+- Gentle AI configures supported agent harnesses. Gentle Shell is published as
+  npm `gentle-pi` and runs as `gentle-shell`. Its npm postinstall can fetch or
+  build the companion Gentle AI binary. OpenWiki generates project
+  documentation and needs Node 22.22 or newer.
+- Headroom uses uv with the `proxy` extra. Set `UV_PYTHON=3.13` to use the
+  upstream recommended Python version. Pydantic Deep uses the `cli` extra.
+  Both use the existing uv metadata support described above. HCOM ships
+  platform-specific wheels containing its native executable.
+- The npm launchers for Claurst, Alibaba Open Code Review and Ralph
+  Orchestrator can download native executables during installation. Loki Mode
+  can install Bun as an optional dependency. Select model credentials, project
+  scope and permissions before starting agent workflows.
+- Déjà Vu uses Homebrew formula `deja-vu` and executable `deja`. Choose which
+  local session transcripts to index. Maki and Hax use their Homebrew
+  distributions. Tau and Dulus use isolated uv environments. Qwen Audio Agent
+  requires a compatible Node runtime, audio setup and a model provider.
 
 ## Inclusion announcements
 

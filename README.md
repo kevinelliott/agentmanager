@@ -7,14 +7,14 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/kevinelliott/agentmanager.svg)](https://pkg.go.dev/github.com/kevinelliott/agentmanager)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)](#installation)
-[![Agents in Catalog](https://img.shields.io/badge/agents%20in%20catalog-349-blueviolet)](#supported-agents)
+[![Agents in Catalog](https://img.shields.io/badge/agents%20in%20catalog-369-blueviolet)](#supported-agents)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 A comprehensive CLI/TUI/Library application for detecting, managing, installing, and updating AI development CLI agents across macOS, Linux, and Windows.
 
 **Website:** [kevinelliott.github.io/agentmanager](https://kevinelliott.github.io/agentmanager/)
 
-> **Catalog:** 349 agents and counting. See the full list in [Supported Agents](#supported-agents).
+> **Catalog:** 369 agents and counting. See the full list in [Supported Agents](#supported-agents).
 
 ## Features
 
@@ -284,7 +284,7 @@ agentmgr api spec                # Output OpenAPI specification
 
 ## Supported Agents
 
-The catalog ships with **349 agents**, embedded in the binary and refreshable from the
+The catalog ships with **369 agents**, embedded in the binary and refreshable from the
 remote catalog with `agentmgr catalog refresh`. Use the `ID` with the agent commands,
 e.g. `agentmgr agent install claude-code` or `agentmgr catalog show gptme`.
 
@@ -308,6 +308,7 @@ verification sources and installation/setup limits.
 | AIChat | `aichat` | binary, brew, cargo, scoop |
 | Aider | `aider` | pip, pipx, uv |
 | Airtable MCP Server | `airtable-mcp` | npm |
+| Alibaba Open Code Review | `open-code-review` | npm |
 | Amazon Q Developer CLI | `amazon-q` | brew, dmg, native |
 | Amp | `amp` | brew, chocolatey, native, npm |
 | Amplifier | `amplifier` | native |
@@ -356,6 +357,7 @@ verification sources and installation/setup limits.
 | Claude Squad | `claude-squad` | brew, native |
 | Claude-Codex Bridge | `claude-codex-bridge` | npm, npx |
 | Claude-Mem CLI | `claude-mem` | npm |
+| Claurst CLI | `claurst` | npm |
 | Claw Orchestrator | `claw-orchestrator` | native, npm |
 | ClawCodex | `clawcodex` | native |
 | ClawHub | `clawhub` | npm |
@@ -371,6 +373,7 @@ verification sources and installation/setup limits.
 | CodeWhale | `codewhale` | cargo, npm |
 | Codex | `codex` | binary, brew, npm |
 | CodexBar CLI | `codexbar` | brew |
+| Codync Host CLI | `codync-host` | brew |
 | Cognee CLI | `cognee` | uv |
 | Command Code | `command-code` | npm |
 | Context Mode | `context-mode` | npm |
@@ -402,6 +405,8 @@ verification sources and installation/setup limits.
 | Droid | `droid` | brew, native, powershell |
 | DSCODE | `dscode` | native |
 | dstack CLI | `dstack` | brew |
+| Dulus CLI | `dulus` | uv |
+| Déjà Vu CLI | `deja-vu` | brew |
 | E2B CLI | `e2b-cli` | npm |
 | ElevenLabs CLI | `elevenlabs-cli` | npm |
 | ElizaOS CLI | `elizaos` | npm |
@@ -424,6 +429,8 @@ verification sources and installation/setup limits.
 | garak | `garak` | uv |
 | Gas Town | `gastown` | brew |
 | Gemini CLI | `gemini-cli` | npm |
+| Gentle AI | `gentle-ai` | brew |
+| Gentle Shell | `gentle-shell` | npm |
 | Git AI CLI | `git-ai` | cargo |
 | GitHub Copilot CLI | `copilot-cli` | brew, npm, winget |
 | GitHub MCP Server | `github-mcp` | brew |
@@ -439,9 +446,13 @@ verification sources and installation/setup limits.
 | grepai | `grepai` | brew |
 | Grok Build | `grok-build` | native |
 | Grok CLI | `grok-cli` | bun, npm |
+| Happier CLI | `happier` | npm |
 | Happy | `happy` | npm |
 | Harbor Agent Evaluation CLI | `harbor` | uv |
+| Hax CLI | `hax` | brew |
 | Hayhooks | `hayhooks` | uv |
+| HCOM CLI | `hcom` | uv |
+| Headroom CLI | `headroom` | uv |
 | Herdr | `herdr` | binary, brew, native, nix |
 | Hermes Agent | `hermes-agent` | native, source |
 | Hugging Face CLI | `huggingface-cli` | uv |
@@ -480,8 +491,10 @@ verification sources and installation/setup limits.
 | llama.cpp CLI | `llama-cpp` | brew |
 | LLM | `llm` | uv |
 | llmfit | `llmfit` | brew |
+| Loki Mode | `loki-mode` | npm |
 | macOS Harness | `macos-harness` | uv |
 | Magentic UI CLI | `magentic-ui` | uv |
+| Maki TUI | `maki` | brew |
 | MarkItDown | `markitdown` | uv |
 | Marvin CLI | `marvin` | uv |
 | Mastra Code | `mastracode` | npm |
@@ -545,11 +558,14 @@ verification sources and installation/setup limits.
 | OpenSandbox CLI | `opensandbox-cli` | uv |
 | OpenSpec | `openspec` | brew, npm |
 | OpenViking | `openviking` | uv |
+| OpenWiki CLI | `openwiki` | npm |
 | Opik CLI | `opik` | uv |
 | OptiLLM | `optillm` | uv |
 | Oracle | `oracle` | npm |
 | Ouroboros | `ouroboros` | native, pip, pipx, uv |
 | Paperclip | `paperclip` | npm, npx |
+| Paradev CLI | `paradev` | brew |
+| Paseo CLI | `paseo` | npm |
 | Peekaboo | `peekaboo` | brew |
 | Penguin Harness | `penguin-harness` | native, npm, npx |
 | Perplexity MCP | `perplexity-mcp` | npm |
@@ -568,13 +584,16 @@ verification sources and installation/setup limits.
 | PromptFlow CLI | `promptflow` | uv |
 | Promptfoo | `promptfoo` | npm |
 | Pydantic AI CLI | `pydantic-clai` | uv |
+| Pydantic Deep CLI | `pydantic-deep` | uv |
 | Pydantic Logfire CLI | `logfire` | uv |
 | Qdrant MCP Server | `qdrant-mcp` | uv |
 | QMD | `qmd` | npm |
 | Qoder CLI | `qoder-cli` | binary |
+| Qwen Audio Agent CLI | `qwen-audio-agent` | npm |
 | Qwen Code | `qwen-code` | brew, npm |
 | RA.Aid | `ra-aid` | brew, pip, pipx, uv |
 | Rallies CLI | `rallies-cli` | pip, pipx |
+| Ralph Orchestrator | `ralph-orchestrator` | npm |
 | Ralph TUI | `ralph-tui` | bun, bunx |
 | Ralphex | `ralphex` | brew |
 | RamaLama CLI | `ramalama` | brew |
@@ -607,6 +626,7 @@ verification sources and installation/setup limits.
 | SWE-ReX Remote Runtime | `swe-rex` | uv |
 | Symphony | `symphony` | native |
 | Tabnine CLI | `tabnine-cli` | native |
+| Tau CLI | `tau` | uv |
 | Tavily MCP | `tavily-mcp` | npm |
 | Tenere | `tenere` | brew, cargo, nix |
 | Tensorlake CLI | `tensorlake` | native |

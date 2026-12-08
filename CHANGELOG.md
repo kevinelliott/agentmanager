@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added 20 recently active CLI and TUI tools for coding agents, session
+  management, repository documentation, context compression and code review
+  (ENGIN-13). Catalog 1.0.92 contains 369 entries. Updated the README, website
+  and [research and setup notes](docs/catalog/README.md).
+
 - Twenty additional tools (349 total): LightRAG, Skyvern, LiteLLM, the MCP
   Python CLI, Microsoft Conductor, HumanLayer, Coder, Git AI, Entire, ElizaOS,
   GraphRAG, ToolHive, MCPJungle, IBM watsonx Orchestrate ADK, Tensorlake,
