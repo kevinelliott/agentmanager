@@ -1,6 +1,6 @@
 # Catalog research and update records
 
-AgentManager ships with 409 catalog entries in catalog version 1.0.94. The
+AgentManager ships with 429 catalog entries in catalog version 1.0.95. The
 [root catalog](../../catalog.json) and [embedded catalog](../../pkg/catalog/catalog.json)
 contain the same definitions. The [supported agents table](../../README.md#supported-agents)
 lists each entry's ID and installation methods.
@@ -32,6 +32,7 @@ The batches below required at least 100 stars and recent upstream activity. Star
 | ENGIN-13 | 20 | 1.0.92 | [December 8 terminal tool research](research-2026-12-08-engin-13.csv) |
 | ENGIN-14 | 20 | 1.0.93 | [December 8 follow-up terminal tool research](research-2026-12-08-engin-14.csv) |
 | December 8 terminal tools | 20 | 1.0.94 | [Terminal tools research](research-2026-12-08-terminal-tools.csv) |
+| December 8 terminal workflows | 20 | 1.0.95 | [Terminal workflow research](research-2026-12-08-terminal-workflows.csv) |
 
 Recent activity is identified as a default-branch commit or a repository push in
 the CSV. A push record does not imply that the default branch changed recently.
@@ -432,6 +433,22 @@ stars, repository creation dates and package or release evidence.
   platform binaries. Check each entry's runtime and platform notes before
   installing. Vibepod requires a container runtime, and Flameox profiling
   backends can have separate dependencies.
+
+Catalog 1.0.95 adds 20 terminal tools with default-branch activity since
+November 1. The evidence file records stars, repository dates, published
+distribution versions, executable names and platform limits.
+
+- Google Agent Executor uses the upstream shell installer and places `ax`
+  in `~/.local/bin`. Configure its local or Kubernetes backend separately.
+  ActPlane uses Cargo on Linux and needs a compatible kernel for eBPF
+  policy enforcement. Use a forced update for either tool.
+- GitHub Agentic Workflows uses the official standalone `gh-aw` release.
+  Agent Swarm requires Bun. Agent Swarm onboarding and ADHDev remote access
+  are separate
+  operations. See the entry notes for Node version and platform requirements.
+- HOL Guard and Tracekit supply local policy and trace commands. Choose
+  capture scope and configure hooks explicitly. Codex Infinity is a
+  separate terminal tool whose npm distribution targets x64 Linux and Windows.
 
 ## Inclusion announcements
 
