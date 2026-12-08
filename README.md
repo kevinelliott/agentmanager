@@ -562,7 +562,7 @@ verification sources and installation/setup limits.
 | Nori CLI | `nori-cli` | npm |
 | NTM | `ntm` | brew |
 | NullClaw | `nullclaw` | brew |
-| Numbat CLI | `numbat` | go |
+| Numbat CLI | `numbat` | native |
 | Octomind CLI | `octomind` | brew |
 | Oh My Agent CLI | `oh-my-agent` | npm |
 | Oh My ClaudeCode | `oh-my-claudecode` | npm |

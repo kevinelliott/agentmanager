@@ -20420,16 +20420,16 @@
       "repository": "https://github.com/perplexityai/numbat",
       "documentation": "https://github.com/perplexityai/numbat#readme",
       "install_methods": {
-        "go": {
-          "method": "go",
+        "native": {
+          "method": "native",
           "package": "github.com/perplexityai/numbat/cmd/numbat",
           "platforms": [
             "darwin",
             "linux"
           ],
-          "command": "go install github.com/perplexityai/numbat/cmd/numbat@latest",
-          "update_cmd": "go install github.com/perplexityai/numbat/cmd/numbat@latest",
-          "uninstall_cmd": "numbat_bin=$(go env GOBIN) && { if [ -z \"$numbat_bin\" ]; then numbat_gopath=$(go env GOPATH) || exit; numbat_bin=\"${numbat_gopath%%:*}/bin\"; fi; } && rm -f \"$numbat_bin/numbat\"",
+          "command": "GOBIN=\"$HOME/.local/bin\" go install github.com/perplexityai/numbat/cmd/numbat@latest",
+          "update_cmd": "GOBIN=\"$HOME/.local/bin\" go install github.com/perplexityai/numbat/cmd/numbat@latest",
+          "uninstall_cmd": "rm -f \"$HOME/.local/bin/numbat\"",
           "prereqs": [
             "go"
           ]
@@ -20439,7 +20439,7 @@
         "executables": [
           "numbat"
         ],
-        "version_cmd": "numbat --version"
+        "version_cmd": ""
       },
       "changelog": {
         "type": "github_releases",
@@ -20453,7 +20453,7 @@
         "recent_activity_date": "2026-12-03",
         "recent_activity_url": "https://github.com/perplexityai/numbat/commit/ddca6969e42d0dd3e1e30238ab01d5c66ac1d145",
         "vendor": "perplexityai",
-        "notes": "Requires Go 1.26.10 or newer. Keep the Go binary directory on PATH. Live capture and enforcement need explicit hook configuration. Review session records before sharing them. Use a forced update to fetch the current upstream release.",
+        "notes": "Requires Go 1.26.10 or newer. AgentManager installs the binary in ~/.local/bin. Keep that directory on PATH. Go source builds report a development version. Use a forced update to install the latest source release. Live capture and enforcement need explicit hook configuration. Review session records before sharing them.",
         "license": "Apache-2.0"
       }
     },
