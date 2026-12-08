@@ -1,7 +1,7 @@
 {
-  "version": "1.0.91",
+  "version": "1.0.92",
   "schema_version": 1,
-  "last_updated": "2026-12-05T08:42:37.718889+00:00",
+  "last_updated": "2026-12-08T02:43:59.603410+00:00",
   "agents": {
     "openclaude": {
       "id": "openclaude",
@@ -18147,6 +18147,1030 @@
         "vendor": "vllm-project",
         "notes": "Requires Linux, Python 3.11–3.14 and a supported accelerator/runtime combination. The standard PyPI wheels target NVIDIA CUDA environments; other accelerators and CPU builds require their documented installation routes. Check upstream driver, architecture, PyTorch and memory requirements before installation. Package and model downloads can be large. Choose model access, authentication, API binding and execution resources explicitly; installation does not download model weights or start inference.",
         "license": "Apache-2.0"
+      }
+    },
+    "headroom": {
+      "id": "headroom",
+      "name": "Headroom CLI",
+      "description": "Compresses context and tool output for coding agents and model gateways",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/headroomlabs-ai/headroom",
+      "repository": "https://github.com/headroomlabs-ai/headroom",
+      "documentation": "https://github.com/headroomlabs-ai/headroom#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "headroom-ai",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "uv tool install --with-executables-from 'headroom-ai[proxy]' headroom-ai",
+          "update_cmd": "uv tool upgrade headroom-ai",
+          "uninstall_cmd": "uv tool uninstall headroom-ai",
+          "prereqs": [
+            "uv"
+          ],
+          "metadata": {
+            "with_executables_from": "headroom-ai[proxy]"
+          }
+        }
+      },
+      "detection": {
+        "executables": [
+          "headroom"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/headroomlabs-ai/headroom/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "81694",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOQ1mH3Q",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/headroomlabs-ai/headroom/commit/f9a0d3a551ae07e7f30832e39bef54924e73f0ea",
+        "vendor": "headroomlabs-ai",
+        "notes": "Use Python 3.13 as recommended upstream by setting UV_PYTHON=3.13. This method includes the proxy extra. Additional integrations can require their own extras and may pull large dependencies. Configure proxy bindings and model access before wrapping an agent.",
+        "license": "Apache-2.0"
+      }
+    },
+    "open-code-review": {
+      "id": "open-code-review",
+      "name": "Alibaba Open Code Review",
+      "description": "Reviews coding-agent changes using static checks and model-assisted findings",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/alibaba/open-code-review",
+      "repository": "https://github.com/alibaba/open-code-review",
+      "documentation": "https://github.com/alibaba/open-code-review#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@alibaba-group/open-code-review",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @alibaba-group/open-code-review",
+          "update_cmd": "npm update -g @alibaba-group/open-code-review",
+          "uninstall_cmd": "npm uninstall -g @alibaba-group/open-code-review",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "ocr"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/alibaba/open-code-review/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "58724",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOSgbPIg",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/alibaba/open-code-review/commit/22cfc246eec3436e19716c3f2af8a3d7a4bbbf38",
+        "vendor": "alibaba",
+        "notes": "The npm launcher downloads a platform-specific binary during postinstall. Configure the model provider and choose the repository before running a review.",
+        "license": "Apache-2.0"
+      }
+    },
+    "paseo": {
+      "id": "paseo",
+      "name": "Paseo CLI",
+      "description": "Starts, lists and attaches to coding-agent sessions managed by Paseo",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/getpaseo/paseo",
+      "repository": "https://github.com/getpaseo/paseo",
+      "documentation": "https://github.com/getpaseo/paseo#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@getpaseo/cli",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @getpaseo/cli",
+          "update_cmd": "npm update -g @getpaseo/cli",
+          "uninstall_cmd": "npm uninstall -g @getpaseo/cli",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "paseo"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/getpaseo/paseo/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "27421",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOQBkEfw",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/getpaseo/paseo/commit/e7c6d5342c97f9ef1b800e18e91252ce51d28d25",
+        "vendor": "getpaseo",
+        "notes": "Requires Node 22.16 or newer. Configure the daemon and supported agent CLIs before running sessions."
+      }
+    },
+    "openwiki": {
+      "id": "openwiki",
+      "name": "OpenWiki CLI",
+      "description": "Generates and maintains repository documentation for coding agents",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/langchain-ai/openwiki",
+      "repository": "https://github.com/langchain-ai/openwiki",
+      "documentation": "https://github.com/langchain-ai/openwiki#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "openwiki",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g openwiki",
+          "update_cmd": "npm update -g openwiki",
+          "uninstall_cmd": "npm uninstall -g openwiki",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "openwiki"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/langchain-ai/openwiki/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "18285",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOTCTBWA",
+        "recent_activity_date": "2026-12-06",
+        "recent_activity_url": "https://github.com/langchain-ai/openwiki/commit/2fa8776fdb2e96a8d0b7f7b2fb3f38306ee5af39",
+        "vendor": "langchain-ai",
+        "notes": "Requires Node 22.22 or newer. Native SQLite dependencies may need build tools when prebuilt binaries are unavailable. Select the project and model provider explicitly.",
+        "license": "MIT"
+      }
+    },
+    "paradev": {
+      "id": "paradev",
+      "name": "Paradev CLI",
+      "description": "Manages workspaces and parallel coding-agent sessions from the terminal",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/ParadevAI/Paradev",
+      "repository": "https://github.com/ParadevAI/Paradev",
+      "documentation": "https://github.com/ParadevAI/Paradev#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "paradevai/tap/paradev",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install paradevai/tap/paradev",
+          "update_cmd": "brew upgrade paradevai/tap/paradev",
+          "uninstall_cmd": "brew uninstall paradevai/tap/paradev",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "paradev"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/ParadevAI/Paradev/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "17265",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOQGUlEg",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/ParadevAI/Paradev/commit/4ad253784e8546c975270d4db7d682a51d96fb36",
+        "vendor": "ParadevAI",
+        "notes": "The upstream tap supplies macOS and Linux x64 and arm64 builds and also links the older superset CLI names. Configure authentication and hosts separately.",
+        "license": "MIT"
+      }
+    },
+    "claurst": {
+      "id": "claurst",
+      "name": "Claurst CLI",
+      "description": "Runs an interactive Rust coding agent from the terminal",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/Kuberwastaken/claurst",
+      "repository": "https://github.com/Kuberwastaken/claurst",
+      "documentation": "https://github.com/Kuberwastaken/claurst#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "claurst",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g claurst",
+          "update_cmd": "npm update -g claurst",
+          "uninstall_cmd": "npm uninstall -g claurst",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "claurst"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/Kuberwastaken/claurst/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "10360",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOR1lxFQ",
+        "recent_activity_date": "2026-11-22",
+        "recent_activity_url": "https://github.com/Kuberwastaken/claurst/commit/62b1b79f4203eb00d2a4e14b1d3b5670372ac506",
+        "vendor": "Kuberwastaken",
+        "notes": "The npm wrapper declares Node 16 or newer and downloads the native executable during postinstall. Configure model access and permissions before use. Published binaries cover macOS and Linux x64 and arm64 and Windows x64.",
+        "license": "GPL-3.0"
+      }
+    },
+    "gentle-ai": {
+      "id": "gentle-ai",
+      "name": "Gentle AI",
+      "description": "Configures skills, memory and workflows across supported coding agents",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/Gentleman-Programming/gentle-ai",
+      "repository": "https://github.com/Gentleman-Programming/gentle-ai",
+      "documentation": "https://github.com/Gentleman-Programming/gentle-ai#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "gentleman-programming/tap/gentle-ai",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install gentleman-programming/tap/gentle-ai",
+          "update_cmd": "brew upgrade gentleman-programming/tap/gentle-ai",
+          "uninstall_cmd": "brew uninstall gentleman-programming/tap/gentle-ai",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "gentle-ai"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/Gentleman-Programming/gentle-ai/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "9845",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDORawBOA",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/Gentleman-Programming/gentle-ai/commit/016db31bbff71a57c9209ec5833a9ee556e62872",
+        "vendor": "Gentleman-Programming",
+        "notes": "The upstream Homebrew formula supplies macOS and Linux x64 and arm64 builds. Run the setup wizard to choose which agent configurations to edit.",
+        "license": "MIT"
+      }
+    },
+    "qwen-audio-agent": {
+      "id": "qwen-audio-agent",
+      "name": "Qwen Audio Agent CLI",
+      "description": "Runs realtime voice-agent sessions with configurable model backends",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/QwenAudio/qwen-audio-agent",
+      "repository": "https://github.com/QwenAudio/qwen-audio-agent",
+      "documentation": "https://github.com/QwenAudio/qwen-audio-agent#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "qwen-audio-agent",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g qwen-audio-agent",
+          "update_cmd": "npm update -g qwen-audio-agent",
+          "uninstall_cmd": "npm uninstall -g qwen-audio-agent",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "qwenaudio"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/QwenAudio/qwen-audio-agent/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "3350",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOTkluyw",
+        "recent_activity_date": "2026-12-06",
+        "recent_activity_url": "https://github.com/QwenAudio/qwen-audio-agent/commit/ae5bd23bb4d7ff24dc0aacef6afdf759095a011b",
+        "vendor": "QwenAudio",
+        "notes": "Requires npm 10 or newer and Node 22.22.2+ on Node 22, 24.15+ on Node 24, or 26+. Configure audio devices, provider access and selected tools separately.",
+        "license": "Apache-2.0"
+      }
+    },
+    "gentle-shell": {
+      "id": "gentle-shell",
+      "name": "Gentle Shell",
+      "description": "Runs a Pi-powered terminal workspace for parallel coding-agent tasks",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/Gentleman-Programming/gentle-shell",
+      "repository": "https://github.com/Gentleman-Programming/gentle-shell",
+      "documentation": "https://github.com/Gentleman-Programming/gentle-shell#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "gentle-pi",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g gentle-pi",
+          "update_cmd": "npm update -g gentle-pi",
+          "uninstall_cmd": "npm uninstall -g gentle-pi",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "gentle-shell"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/Gentleman-Programming/gentle-shell/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "3276",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOSZWLmQ",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/Gentleman-Programming/gentle-shell/commit/cd91ec4714442e0c301de4238f34239aa82218b7",
+        "vendor": "Gentleman-Programming",
+        "notes": "The standalone CLI is published as gentle-pi. Requires Node 22.19+ on Node 22 or 23.6+. Upstream postinstall can fetch or build the companion Gentle AI binary. Follow upstream setup for Pi and workspace configuration.",
+        "license": "MIT"
+      }
+    },
+    "ralph-orchestrator": {
+      "id": "ralph-orchestrator",
+      "name": "Ralph Orchestrator",
+      "description": "Coordinates iterative coding-agent runs with configurable tasks and backends",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/mikeyobrien/ralph-orchestrator",
+      "repository": "https://github.com/mikeyobrien/ralph-orchestrator",
+      "documentation": "https://github.com/mikeyobrien/ralph-orchestrator#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@ralph-orchestrator/ralph-cli",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g @ralph-orchestrator/ralph-cli",
+          "update_cmd": "npm update -g @ralph-orchestrator/ralph-cli",
+          "uninstall_cmd": "npm uninstall -g @ralph-orchestrator/ralph-cli",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "ralph"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/mikeyobrien/ralph-orchestrator/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "3221",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOPrg12g",
+        "recent_activity_date": "2026-11-13",
+        "recent_activity_url": "https://github.com/mikeyobrien/ralph-orchestrator/commit/7d36cc76495e2145699d0191d35414f0e9d7a801",
+        "vendor": "mikeyobrien",
+        "notes": "The npm launcher installs a native binary. Configure an agent backend, execution limits and project settings before launching iterations.",
+        "license": "MIT"
+      }
+    },
+    "tau": {
+      "id": "tau",
+      "name": "Tau CLI",
+      "description": "Runs Hugging Face’s Python implementation of a minimalist terminal coding agent",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/huggingface/tau",
+      "repository": "https://github.com/huggingface/tau",
+      "documentation": "https://github.com/huggingface/tau#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "tau-ai",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install tau-ai",
+          "update_cmd": "uv tool upgrade tau-ai",
+          "uninstall_cmd": "uv tool uninstall tau-ai",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "tau"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/huggingface/tau/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "3098",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOS3yzyQ",
+        "recent_activity_date": "2026-12-03",
+        "recent_activity_url": "https://github.com/huggingface/tau/commit/b7ccbb00941bdd4b7caa6d0a373f86f9c1ce06c8",
+        "vendor": "huggingface",
+        "notes": "Requires Python 3.12 or newer. Configure a model provider or local model and choose the working directory before starting a session.",
+        "license": "MIT"
+      }
+    },
+    "codync-host": {
+      "id": "codync-host",
+      "name": "Codync Host CLI",
+      "description": "Hosts existing coding-agent sessions for remote Codync clients",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/leepokai/Codync",
+      "repository": "https://github.com/leepokai/Codync",
+      "documentation": "https://github.com/leepokai/Codync#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "leepokai/codync/codync-host",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install leepokai/codync/codync-host",
+          "update_cmd": "brew upgrade leepokai/codync/codync-host",
+          "uninstall_cmd": "brew uninstall leepokai/codync/codync-host",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "codync-host"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/leepokai/Codync/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "2653",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDORqUUSA",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/leepokai/Codync/commit/f47e47bc4754d84b25a462d920010fa70e998370",
+        "vendor": "leepokai",
+        "notes": "The upstream host formula supplies macOS and Linux x64 and arm64 assets. Pair a client and configure access before starting the host.",
+        "license": "Apache-2.0"
+      }
+    },
+    "happier": {
+      "id": "happier",
+      "name": "Happier CLI",
+      "description": "Starts and manages coding-agent sessions for Happier clients",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/happier-dev/happier",
+      "repository": "https://github.com/happier-dev/happier",
+      "documentation": "https://github.com/happier-dev/happier#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@happier-dev/cli",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @happier-dev/cli",
+          "update_cmd": "npm update -g @happier-dev/cli",
+          "uninstall_cmd": "npm uninstall -g @happier-dev/cli",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "happier"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/happier-dev/happier/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "2628",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOQpn9NA",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/happier-dev/happier/commit/8ac55b5b5cb4b8d1d260cd5d249208317f0c0ebd",
+        "vendor": "happier-dev",
+        "notes": "Uses the upstream npm option. Use a current Node LTS runtime and compatible native dependencies. Configure the client, server and selected coding agent separately.",
+        "license": "MIT"
+      }
+    },
+    "dulus": {
+      "id": "dulus",
+      "name": "Dulus CLI",
+      "description": "Runs coding-agent sessions with persistent memory and multiple model providers",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/KevRojo/Dulus",
+      "repository": "https://github.com/KevRojo/Dulus",
+      "documentation": "https://github.com/KevRojo/Dulus#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "dulus",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install dulus",
+          "update_cmd": "uv tool upgrade dulus",
+          "uninstall_cmd": "uv tool uninstall dulus",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "dulus"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/KevRojo/Dulus/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "2391",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOSUiPUQ",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/KevRojo/Dulus/commit/efb4cdbafc64ef68e98c25d43ca4a5f977c895ec",
+        "vendor": "KevRojo",
+        "notes": "Requires Python 3.10 or newer. Configure model credentials, working directory and tool permissions before running an agent.",
+        "license": "GPL-3.0"
+      }
+    },
+    "deja-vu": {
+      "id": "deja-vu",
+      "name": "Déjà Vu CLI",
+      "description": "Searches local coding-agent session transcripts from a CLI or TUI",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/vshulcz/deja-vu",
+      "repository": "https://github.com/vshulcz/deja-vu",
+      "documentation": "https://github.com/vshulcz/deja-vu#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "deja-vu",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install deja-vu",
+          "update_cmd": "brew upgrade deja-vu",
+          "uninstall_cmd": "brew uninstall deja-vu",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "deja"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/vshulcz/deja-vu/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1762",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOTX8R2w",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/vshulcz/deja-vu/commit/49e7e7f1f11fceb7028e7fec6b1aff8fdb9dc72f",
+        "vendor": "vshulcz",
+        "notes": "The Homebrew formula is deja-vu and the executable is deja. Run indexing or MCP setup explicitly. Treat session content as private when sharing search results. Current bottles cover Apple silicon macOS and x64 and arm64 Linux.",
+        "license": "MIT"
+      }
+    },
+    "maki": {
+      "id": "maki",
+      "name": "Maki TUI",
+      "description": "Runs a terminal coding agent with source indexing and Lua extensions",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/tontinton/maki",
+      "repository": "https://github.com/tontinton/maki",
+      "documentation": "https://github.com/tontinton/maki#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "maki",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install maki",
+          "update_cmd": "brew upgrade maki",
+          "uninstall_cmd": "brew uninstall maki",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "maki"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/tontinton/maki/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1500",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDORPsPMA",
+        "recent_activity_date": "2026-12-06",
+        "recent_activity_url": "https://github.com/tontinton/maki/commit/4c0dbbb139e30a75c1682a18a54aa2ed0ca2adbb",
+        "vendor": "tontinton",
+        "notes": "The Homebrew method selects the published core formula. Configure your model provider and review permissions before running tasks or loading plugins. Current bottles cover Apple silicon macOS and x64 and arm64 Linux.",
+        "license": "MIT"
+      }
+    },
+    "loki-mode": {
+      "id": "loki-mode",
+      "name": "Loki Mode",
+      "description": "Coordinates coding-agent implementation and verification workflows",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/asklokesh/loki-mode",
+      "repository": "https://github.com/asklokesh/loki-mode",
+      "documentation": "https://github.com/asklokesh/loki-mode#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "loki-mode",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g loki-mode",
+          "update_cmd": "npm update -g loki-mode",
+          "uninstall_cmd": "npm uninstall -g loki-mode",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "loki"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/asklokesh/loki-mode/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1129",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOQvSPew",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/asklokesh/loki-mode/commit/d4de2714fc98a1d599cb7882c1a11fdf62a1db99",
+        "vendor": "asklokesh",
+        "notes": "Requires Node 20 or newer on macOS or Linux. The npm package can install Bun as an optional dependency. Choose backend, project, and execution limits before running workflows."
+      }
+    },
+    "pydantic-deep": {
+      "id": "pydantic-deep",
+      "name": "Pydantic Deep CLI",
+      "description": "Runs a terminal coding assistant built on Pydantic AI",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/vstorm-co/pydantic-deepagents",
+      "repository": "https://github.com/vstorm-co/pydantic-deepagents",
+      "documentation": "https://github.com/vstorm-co/pydantic-deepagents#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "pydantic-deep",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install --with-executables-from 'pydantic-deep[cli]' pydantic-deep",
+          "update_cmd": "uv tool upgrade pydantic-deep",
+          "uninstall_cmd": "uv tool uninstall pydantic-deep",
+          "prereqs": [
+            "uv"
+          ],
+          "metadata": {
+            "with_executables_from": "pydantic-deep[cli]"
+          }
+        }
+      },
+      "detection": {
+        "executables": [
+          "pydantic-deep"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/vstorm-co/pydantic-deepagents/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1133",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOQfUVLA",
+        "recent_activity_date": "2026-11-27",
+        "recent_activity_url": "https://github.com/vstorm-co/pydantic-deepagents/commit/5896e9dec4ccc7e6a8088d136c04f448fae0b205",
+        "vendor": "vstorm-co",
+        "notes": "Requires Python 3.11.5 or newer. The cli extra supplies terminal dependencies. Configure the model, tools and sandbox separately.",
+        "license": "MIT"
+      }
+    },
+    "hax": {
+      "id": "hax",
+      "name": "Hax CLI",
+      "description": "Runs a minimalist terminal coding agent with a native C executable",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/OleksandrChekhovskyi/hax",
+      "repository": "https://github.com/OleksandrChekhovskyi/hax",
+      "documentation": "https://github.com/OleksandrChekhovskyi/hax#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "oleksandrchekhovskyi/hax/hax",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install oleksandrchekhovskyi/hax/hax",
+          "update_cmd": "brew upgrade oleksandrchekhovskyi/hax/hax",
+          "uninstall_cmd": "brew uninstall oleksandrchekhovskyi/hax/hax",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "hax"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/OleksandrChekhovskyi/hax/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1046",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOSLdMMQ",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/OleksandrChekhovskyi/hax/commit/0b0f5a8a5da4258d5f8abce7571f8aaf87b5c197",
+        "vendor": "OleksandrChekhovskyi",
+        "notes": "The upstream formula builds the CLI and installs its library dependencies. Configure a supported model provider and project permissions separately.",
+        "license": "MIT"
+      }
+    },
+    "hcom": {
+      "id": "hcom",
+      "name": "HCOM CLI",
+      "description": "Passes messages and session status between supported terminal coding agents",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/aannoo/hcom",
+      "repository": "https://github.com/aannoo/hcom",
+      "documentation": "https://github.com/aannoo/hcom#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "hcom",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install hcom",
+          "update_cmd": "uv tool upgrade hcom",
+          "uninstall_cmd": "uv tool uninstall hcom",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "hcom"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/aannoo/hcom/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "693",
+        "github_stars_checked_at": "2026-12-08T02:43:59.603410+00:00",
+        "github_repository_id": "R_kgDOPP7d2A",
+        "recent_activity_date": "2026-11-28",
+        "recent_activity_url": "https://github.com/aannoo/hcom/commit/47e6d9f94618e695f2e6125c2fe1553149dd62eb",
+        "vendor": "aannoo",
+        "notes": "Configure the participating agents and choose which sessions to launch or connect. Agent integration and hook setup are separate commands. Published wheels include macOS and Linux x64 and arm64 and Windows x64.",
+        "license": "MIT"
       }
     }
   }
