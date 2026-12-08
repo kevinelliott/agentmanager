@@ -1,6 +1,6 @@
 # Catalog research and update records
 
-AgentManager ships with 369 catalog entries in catalog version 1.0.92. The
+AgentManager ships with 389 catalog entries in catalog version 1.0.93. The
 [root catalog](../../catalog.json) and [embedded catalog](../../pkg/catalog/catalog.json)
 contain the same definitions. The [supported agents table](../../README.md#supported-agents)
 lists each entry's ID and installation methods.
@@ -30,6 +30,7 @@ The batches below required at least 100 stars and recent upstream activity. Star
 | ENGIN-11 | 20 | 1.0.90 | [December 5 agent tooling research](research-2026-12-05-engin-11.csv) |
 | ENGIN-12 | 20 | 1.0.91 | [December 5 orchestration and infrastructure research](research-2026-12-05-engin-12.csv) |
 | ENGIN-13 | 20 | 1.0.92 | [December 8 terminal tool research](research-2026-12-08-engin-13.csv) |
+| ENGIN-14 | 20 | 1.0.93 | [December 8 follow-up terminal tool research](research-2026-12-08-engin-14.csv) |
 
 Recent activity is identified as a default-branch commit or a repository push in
 the CSV. A push record does not imply that the default branch changed recently.
@@ -396,6 +397,24 @@ the pinned activity and package evidence.
   local session transcripts to index. Maki and Hax use their Homebrew
   distributions. Tau and Dulus use isolated uv environments. Qwen Audio Agent
   requires a compatible Node runtime, audio setup and a model provider.
+
+ENGIN-14 adds 20 more tools with default-branch commits since November 1.
+The follow-up research records GitHub stars, creation dates, pinned activity
+and evidence for the actual terminal distribution.
+
+- The Orca cask installs the CLI alongside its desktop runtime on macOS 13.4
+  or newer. Container Use installs a CLI and its older `cu` alias. Configure
+  the container runtime and MCP client explicitly.
+- Prime Agent uses its upstream installer. Ensure `~/.local/bin` is on PATH
+  and use a forced AgentManager update to fetch the current release. The
+  installer can migrate an older installation. Removal unlinks the launcher
+  and leaves its payload and session data on disk. Agent LSP requires separate
+  language servers and explicit MCP configuration.
+- PR-Agent uses its GitHub provider extra through uv. Select provider access
+  and a pull request before starting a review. AWS Labs CLI Agent Orchestrator
+  uses published macOS arm64 and Linux x64 wheels and needs tmux plus a
+  supported agent CLI. Follow each entry's setup notes for model credentials,
+  native dependencies and optional remote access.
 
 ## Inclusion announcements
 

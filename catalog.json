@@ -1,7 +1,7 @@
 {
-  "version": "1.0.92",
+  "version": "1.0.93",
   "schema_version": 1,
-  "last_updated": "2026-12-08T02:43:59.603410+00:00",
+  "last_updated": "2026-12-08T03:44:24.992795+00:00",
   "agents": {
     "openclaude": {
       "id": "openclaude",
@@ -19170,6 +19170,1033 @@
         "recent_activity_url": "https://github.com/aannoo/hcom/commit/47e6d9f94618e695f2e6125c2fe1553149dd62eb",
         "vendor": "aannoo",
         "notes": "Configure the participating agents and choose which sessions to launch or connect. Agent integration and hook setup are separate commands. Published wheels include macOS and Linux x64 and arm64 and Windows x64.",
+        "license": "MIT"
+      }
+    },
+    "orca": {
+      "id": "orca",
+      "name": "Orca CLI",
+      "description": "Controls Orca worktrees and coding-agent sessions from the terminal",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/stablyai/orca",
+      "repository": "https://github.com/stablyai/orca",
+      "documentation": "https://github.com/stablyai/orca#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "stablyai/orca/orca",
+          "platforms": [
+            "darwin"
+          ],
+          "command": "brew install --cask stablyai/orca/orca",
+          "update_cmd": "brew upgrade --cask stablyai/orca/orca",
+          "uninstall_cmd": "brew uninstall --cask stablyai/orca/orca",
+          "prereqs": [
+            "brew"
+          ],
+          "metadata": {
+            "type": "cask"
+          }
+        }
+      },
+      "detection": {
+        "executables": [
+          "orca"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/stablyai/orca/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "163856",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDORpCz1g",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/stablyai/orca/commit/ec6ce74a4276fbf7ff5511e20c8dad8271ff2b06",
+        "vendor": "stablyai",
+        "notes": "The Homebrew cask supplies the CLI with Orca Desktop on Intel and Apple silicon. Requires macOS 13.4 or later and the desktop runtime for local workspace operations.",
+        "license": "MIT"
+      }
+    },
+    "prime-agent": {
+      "id": "prime-agent",
+      "name": "Prime Agent",
+      "description": "Runs a persistent terminal coding and research agent",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/PrimeIntellect-ai/prime-agent",
+      "repository": "https://github.com/PrimeIntellect-ai/prime-agent",
+      "documentation": "https://github.com/PrimeIntellect-ai/prime-agent#readme",
+      "install_methods": {
+        "native": {
+          "method": "native",
+          "package": "prime-agent",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "sh -c 'set -eu; agentmgr_installer=$(mktemp); trap \"rm -f \\\"$agentmgr_installer\\\"\" EXIT; curl -fsSL -o \"$agentmgr_installer\" https://app.primeintellect.ai/prime-agent/install.sh; PRIME_AGENT_RUST_PREFIX=\"$HOME/.local\" sh \"$agentmgr_installer\"'",
+          "update_cmd": "sh -c 'set -eu; agentmgr_installer=$(mktemp); trap \"rm -f \\\"$agentmgr_installer\\\"\" EXIT; curl -fsSL -o \"$agentmgr_installer\" https://app.primeintellect.ai/prime-agent/install.sh; PRIME_AGENT_RUST_PREFIX=\"$HOME/.local\" sh \"$agentmgr_installer\"'",
+          "uninstall_cmd": "rm -f \"$HOME/.local/bin/prime-agent\"",
+          "prereqs": [
+            "curl",
+            "sh",
+            "tar"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "prime-agent"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/PrimeIntellect-ai/prime-agent/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "23048",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOSXZbXg",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/PrimeIntellect-ai/prime-agent/commit/975d70dd7352e0e4748c33faee85405e6c16ac4f",
+        "vendor": "PrimeIntellect-ai",
+        "notes": "The upstream installer verifies release checksums and bootstraps Python through uv. It can stop the previous daemon and migrate an older Prime Agent install. Configure providers and execution permissions separately. Use a forced update to refresh the release. Removal unlinks the launcher and leaves payloads and session data on disk."
+      }
+    },
+    "pr-agent": {
+      "id": "pr-agent",
+      "name": "PR-Agent CLI",
+      "description": "Reviews pull requests and generates summaries from repository changes",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/The-PR-Agent/pr-agent",
+      "repository": "https://github.com/The-PR-Agent/pr-agent",
+      "documentation": "https://github.com/The-PR-Agent/pr-agent#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "pr-agent",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install --with-executables-from 'pr-agent[github]' pr-agent",
+          "update_cmd": "uv tool upgrade pr-agent",
+          "uninstall_cmd": "uv tool uninstall pr-agent",
+          "prereqs": [
+            "uv"
+          ],
+          "metadata": {
+            "with_executables_from": "pr-agent[github]"
+          }
+        }
+      },
+      "detection": {
+        "executables": [
+          "pr-agent"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/The-PR-Agent/pr-agent/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "16944",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOJ4EDkg",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/The-PR-Agent/pr-agent/commit/c5af43a14fc9830574e37edce3b7a85a31d68555",
+        "vendor": "The-PR-Agent",
+        "notes": "Requires Python 3.12 or later. Configure model and Git provider access and select a pull request before requesting a review. The GitHub provider extra is included. Other Git providers may need their own optional dependencies.",
+        "license": "MIT"
+      }
+    },
+    "nori-cli": {
+      "id": "nori-cli",
+      "name": "Nori CLI",
+      "description": "Runs agent coding sessions and manages reusable project skills",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/tilework-tech/nori-cli",
+      "repository": "https://github.com/tilework-tech/nori-cli",
+      "documentation": "https://github.com/tilework-tech/nori-cli#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "nori-ai-cli",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g nori-ai-cli",
+          "update_cmd": "npm update -g nori-ai-cli",
+          "uninstall_cmd": "npm uninstall -g nori-ai-cli",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "nori"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/tilework-tech/nori-cli/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "197",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOQM6jEg",
+        "recent_activity_date": "2026-11-30",
+        "recent_activity_url": "https://github.com/tilework-tech/nori-cli/commit/0fc20658db32b24a7358ac66d3aa06d70ef07349",
+        "vendor": "tilework-tech",
+        "notes": "The npm launcher supports macOS and Linux x64 and arm64. The package also installs the nori-ai-cli alias. Configure your model or agent backend and project skills separately.",
+        "license": "Apache-2.0"
+      }
+    },
+    "bb": {
+      "id": "bb",
+      "name": "BB CLI",
+      "description": "Runs and manages BB coding sessions from the terminal",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/get-bb/bb",
+      "repository": "https://github.com/get-bb/bb",
+      "documentation": "https://github.com/get-bb/bb#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "bb-app",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g bb-app",
+          "update_cmd": "npm update -g bb-app",
+          "uninstall_cmd": "npm uninstall -g bb-app",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "bb"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/get-bb/bb/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "6528",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDORYGSEw",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/get-bb/bb/commit/fffbbd0f35dec4d9a9b262f9652e7ccdb97a4ce2",
+        "vendor": "get-bb",
+        "notes": "Requires Node 22.19+ on the Node 22 line, Node 24 or Node 26. Native dependencies may need npm lifecycle scripts and build tools. BB also installs server and host daemon commands.",
+        "license": "MIT"
+      }
+    },
+    "janus": {
+      "id": "janus",
+      "name": "Janus CLI",
+      "description": "Runs an interactive coding agent with automatic model selection",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/janus-sh/Janus",
+      "repository": "https://github.com/janus-sh/Janus",
+      "documentation": "https://github.com/janus-sh/Janus#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@janus-sh/janus",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g @janus-sh/janus",
+          "update_cmd": "npm update -g @janus-sh/janus",
+          "uninstall_cmd": "npm uninstall -g @janus-sh/janus",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "janus"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/janus-sh/Janus/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "6562",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOOFxmxg",
+        "recent_activity_date": "2026-11-26",
+        "recent_activity_url": "https://github.com/janus-sh/Janus/commit/d986b349ea73e48a93cf7b905e48a678e2dc674e",
+        "vendor": "janus-sh",
+        "notes": "Requires Node 22.19 or later. The package also provides the older anus alias. Choose workspace permissions before running it.",
+        "license": "MIT"
+      }
+    },
+    "container-use": {
+      "id": "container-use",
+      "name": "Container Use CLI",
+      "description": "Runs isolated development environments for coding agents",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/dagger/container-use",
+      "repository": "https://github.com/dagger/container-use",
+      "documentation": "https://github.com/dagger/container-use#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "dagger/tap/container-use",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install --cask dagger/tap/container-use",
+          "update_cmd": "brew upgrade --cask dagger/tap/container-use",
+          "uninstall_cmd": "brew uninstall --cask dagger/tap/container-use",
+          "prereqs": [
+            "brew"
+          ],
+          "metadata": {
+            "type": "cask"
+          }
+        }
+      },
+      "detection": {
+        "executables": [
+          "container-use"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/dagger/container-use/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "4115",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOOvg66Q",
+        "recent_activity_date": "2026-12-03",
+        "recent_activity_url": "https://github.com/dagger/container-use/commit/3d952216c982ee5ce26fcb9205b4cdb82212f4f2",
+        "vendor": "dagger",
+        "notes": "The upstream Homebrew cask installs macOS and Linux builds and the legacy cu alias. Configure a container runtime, repository and MCP client before running environments.",
+        "license": "Apache-2.0"
+      }
+    },
+    "weave-router": {
+      "id": "weave-router",
+      "name": "Weave Router CLI",
+      "description": "Configures model routing for supported coding-agent clients",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/weave-os/router",
+      "repository": "https://github.com/weave-os/router",
+      "documentation": "https://github.com/weave-os/router#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@weave-os/router",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g @weave-os/router",
+          "update_cmd": "npm update -g @weave-os/router",
+          "uninstall_cmd": "npm uninstall -g @weave-os/router",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "weave-router"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/weave-os/router/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "5726",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOSOJLZQ",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/weave-os/router/commit/7b82426d2d2689e1b7c3f834243ca90eeb529d5d",
+        "vendor": "weave-os",
+        "notes": "Requires Node 18 or later. Running its setup can change agent client configuration. Choose hosted or local routing and review provider credentials explicitly.",
+        "license": "Apache-2.0"
+      }
+    },
+    "hapi": {
+      "id": "hapi",
+      "name": "HAPI CLI",
+      "description": "Hosts and resumes terminal coding-agent sessions for remote clients",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/tiann/hapi",
+      "repository": "https://github.com/tiann/hapi",
+      "documentation": "https://github.com/tiann/hapi#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@twsxtd/hapi",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @twsxtd/hapi",
+          "update_cmd": "npm update -g @twsxtd/hapi",
+          "uninstall_cmd": "npm uninstall -g @twsxtd/hapi",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "hapi"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/tiann/hapi/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "5559",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOQuQOSQ",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/tiann/hapi/commit/944dc3d17639049ba5efe5d4a6549579a26ffc90",
+        "vendor": "tiann",
+        "notes": "The npm launcher selects optional native packages for x64 and arm64 macOS and Linux, or x64 Windows. Start the hub and choose remote access settings separately.",
+        "license": "AGPL-3.0"
+      }
+    },
+    "agent-lsp": {
+      "id": "agent-lsp",
+      "name": "Agent LSP CLI",
+      "description": "Exposes language-server navigation and diagnostics to coding agents",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/blackwell-systems/agent-lsp",
+      "repository": "https://github.com/blackwell-systems/agent-lsp",
+      "documentation": "https://github.com/blackwell-systems/agent-lsp#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@blackwell-systems/agent-lsp",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @blackwell-systems/agent-lsp",
+          "update_cmd": "npm update -g @blackwell-systems/agent-lsp",
+          "uninstall_cmd": "npm uninstall -g @blackwell-systems/agent-lsp",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "agent-lsp"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/blackwell-systems/agent-lsp/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "193",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOR7Sv4g",
+        "recent_activity_date": "2026-12-05",
+        "recent_activity_url": "https://github.com/blackwell-systems/agent-lsp/commit/60aad94c5fa6bb04379d5a30932bf2d80ec60857",
+        "vendor": "blackwell-systems",
+        "notes": "Uses the npm launcher with native macOS, Linux and Windows binaries. Install the language servers you need, then choose MCP and project configuration explicitly.",
+        "license": "MIT"
+      }
+    },
+    "cli-agent-orchestrator": {
+      "id": "cli-agent-orchestrator",
+      "name": "AWS Labs CLI Agent Orchestrator",
+      "description": "Coordinates supported coding agents in separate tmux sessions",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/awslabs/cli-agent-orchestrator",
+      "repository": "https://github.com/awslabs/cli-agent-orchestrator",
+      "documentation": "https://github.com/awslabs/cli-agent-orchestrator#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "cli-agent-orchestrator",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "uv tool install cli-agent-orchestrator",
+          "update_cmd": "uv tool upgrade cli-agent-orchestrator",
+          "uninstall_cmd": "uv tool uninstall cli-agent-orchestrator",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "cao"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/awslabs/cli-agent-orchestrator/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1910",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOPUyhNQ",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/awslabs/cli-agent-orchestrator/commit/8f2c9f844b8cafa71a2127065145589eaf4fc57e",
+        "vendor": "awslabs",
+        "notes": "The verified PyPI wheels target macOS arm64 and glibc 2.28+ Linux x64 with Python 3.11+. Install tmux and the desired provider CLI separately. Configure the local server before starting sessions.",
+        "license": "Apache-2.0"
+      }
+    },
+    "gitagent": {
+      "id": "gitagent",
+      "name": "GitAgent CLI",
+      "description": "Runs agents whose instructions and tools are versioned in Git",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/open-gitagent/gitagent",
+      "repository": "https://github.com/open-gitagent/gitagent",
+      "documentation": "https://github.com/open-gitagent/gitagent#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@open-gitagent/gitagent",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g @open-gitagent/gitagent",
+          "update_cmd": "npm update -g @open-gitagent/gitagent",
+          "uninstall_cmd": "npm uninstall -g @open-gitagent/gitagent",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "gitagent"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/open-gitagent/gitagent/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "759",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOReOK2g",
+        "recent_activity_date": "2026-11-03",
+        "recent_activity_url": "https://github.com/open-gitagent/gitagent/commit/f4a309cd600b877177c17ac789e83bd7355d0383",
+        "vendor": "open-gitagent",
+        "notes": "The npm distribution supplies the launcher and SDK. Requires Node 20 or later. Upstream binaries target macOS and Linux x64 and arm64. Review project tools and plugin configuration before use.",
+        "license": "MIT"
+      }
+    },
+    "octomind": {
+      "id": "octomind",
+      "name": "Octomind CLI",
+      "description": "Runs an MCP-enabled coding agent in terminal, CI and daemon modes",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/Muvon/octomind",
+      "repository": "https://github.com/Muvon/octomind",
+      "documentation": "https://github.com/Muvon/octomind#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "muvon/tap/octomind",
+          "platforms": [
+            "darwin"
+          ],
+          "command": "brew install muvon/tap/octomind",
+          "update_cmd": "brew upgrade muvon/tap/octomind",
+          "uninstall_cmd": "brew uninstall muvon/tap/octomind",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "octomind"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/Muvon/octomind/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "666",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOO0HGrw",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/Muvon/octomind/commit/77cd477aa2298f675f1d1e1eac2a8419592e10c5",
+        "vendor": "Muvon",
+        "notes": "The verified Homebrew formula provides an Apple silicon build. Set up a model provider and choose tools and workspace permissions before use.",
+        "license": "Apache-2.0"
+      }
+    },
+    "vestige": {
+      "id": "vestige",
+      "name": "Vestige CLI",
+      "description": "Manages local agent memory and command guardrails",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/samvallad33/vestige",
+      "repository": "https://github.com/samvallad33/vestige",
+      "documentation": "https://github.com/samvallad33/vestige#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "samvallad33/tap/vestige",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install samvallad33/tap/vestige",
+          "update_cmd": "brew upgrade samvallad33/tap/vestige",
+          "uninstall_cmd": "brew uninstall samvallad33/tap/vestige",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "vestige"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/samvallad33/vestige/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "666",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDORAxhaw",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/samvallad33/vestige/commit/8cae88b493f2510bfdfe2ce7d31fa6c7cb59ccdf",
+        "vendor": "samvallad33",
+        "notes": "The upstream Homebrew formula installs the CLI, MCP server and hook helpers. Select memory sources and configure agent integration explicitly.",
+        "license": "AGPL-3.0"
+      }
+    },
+    "dexto": {
+      "id": "dexto",
+      "name": "Dexto CLI",
+      "description": "Runs configurable agent sessions with models and tools from the terminal",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/truffle-ai/dexto",
+      "repository": "https://github.com/truffle-ai/dexto",
+      "documentation": "https://github.com/truffle-ai/dexto#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "dexto",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g dexto",
+          "update_cmd": "npm update -g dexto",
+          "uninstall_cmd": "npm uninstall -g dexto",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "dexto"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/truffle-ai/dexto/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "662",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOOOHLhw",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/truffle-ai/dexto/commit/d48451a58a1129765a00ea9ceeae55cc2d28359f",
+        "vendor": "truffle-ai",
+        "notes": "Requires Node 20 or later. Upstream recommends Node 22. Native dependencies can require build tools. Configure profiles, model credentials and tools separately."
+      }
+    },
+    "mu-agent": {
+      "id": "mu-agent",
+      "name": "Mu CLI",
+      "description": "Runs a Pi-based coding harness with configurable decision routing",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/qybaihe/mu",
+      "repository": "https://github.com/qybaihe/mu",
+      "documentation": "https://github.com/qybaihe/mu#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "mu-agent",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g mu-agent",
+          "update_cmd": "npm update -g mu-agent",
+          "uninstall_cmd": "npm uninstall -g mu-agent",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "mu"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/qybaihe/mu/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "628",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOUlav9A",
+        "recent_activity_date": "2026-12-03",
+        "recent_activity_url": "https://github.com/qybaihe/mu/commit/1cb8a019c8c22ad47549d513955a2c032b6bcb1e",
+        "vendor": "qybaihe",
+        "notes": "Requires Node 22.19 or later. Run mu setup to choose models, permissions and execution settings.",
+        "license": "MIT"
+      }
+    },
+    "agentbox": {
+      "id": "agentbox",
+      "name": "AgentBox CLI",
+      "description": "Runs coding-agent sessions inside isolated development environments",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/madarco/agentbox",
+      "repository": "https://github.com/madarco/agentbox",
+      "documentation": "https://github.com/madarco/agentbox#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@madarco/agentbox",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g @madarco/agentbox",
+          "update_cmd": "npm update -g @madarco/agentbox",
+          "uninstall_cmd": "npm uninstall -g @madarco/agentbox",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "agentbox"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/madarco/agentbox/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "594",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOSbUEWQ",
+        "recent_activity_date": "2026-12-03",
+        "recent_activity_url": "https://github.com/madarco/agentbox/commit/195a7d01e0b08d3c9d60995ff1f1c187f2f338eb",
+        "vendor": "madarco",
+        "notes": "Requires Node 22.12 or later and a supported Docker runtime. Choose local or remote backend and configure agent credentials separately. Remote runs can incur costs.",
+        "license": "MIT"
+      }
+    },
+    "agentty": {
+      "id": "agentty",
+      "name": "Agentty CLI",
+      "description": "Runs a native terminal coding agent with model and sandbox configuration",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/agentty-org/agentty",
+      "repository": "https://github.com/agentty-org/agentty",
+      "documentation": "https://github.com/agentty-org/agentty#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "1ay1/tap/agentty",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install 1ay1/tap/agentty",
+          "update_cmd": "brew upgrade 1ay1/tap/agentty",
+          "uninstall_cmd": "brew uninstall 1ay1/tap/agentty",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "agentty"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/agentty-org/agentty/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "565",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOSFRpAg",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/agentty-org/agentty/commit/7dc32adb1bbd2f8995d58462d8a3d3c92780ae2d",
+        "vendor": "agentty-org",
+        "notes": "The upstream tap provides x64 and arm64 binaries for macOS and Linux. Configure provider authentication and the platform sandbox before performing project work.",
+        "license": "MIT"
+      }
+    },
+    "vicoa": {
+      "id": "vicoa",
+      "name": "Vicoa CLI",
+      "description": "Connects coding-agent hosts and manages remote sessions",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/vicoa-ai/vicoa",
+      "repository": "https://github.com/vicoa-ai/vicoa",
+      "documentation": "https://github.com/vicoa-ai/vicoa#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@vicoa/cli",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @vicoa/cli",
+          "update_cmd": "npm update -g @vicoa/cli",
+          "uninstall_cmd": "npm uninstall -g @vicoa/cli",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "vicoa"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/vicoa-ai/vicoa/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "562",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOUHSZIw",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/vicoa-ai/vicoa/commit/72f5ade382e86282fbfcfe9c9f1c393f0bad586e",
+        "vendor": "vicoa-ai",
+        "notes": "Use Node 18 or later per upstream guidance. The npm bundle supplies native variants for x64 Linux and Windows and x64 or arm64 macOS. Configure host access and provider credentials separately.",
+        "license": "AGPL-3.0"
+      }
+    },
+    "rove": {
+      "id": "rove",
+      "name": "Rove TUI",
+      "description": "Organizes parallel coding-agent sessions in a terminal workspace",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/Sma1lboy/rove",
+      "repository": "https://github.com/Sma1lboy/rove",
+      "documentation": "https://github.com/Sma1lboy/rove#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@sma1lboy/rove",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @sma1lboy/rove",
+          "update_cmd": "npm update -g @sma1lboy/rove",
+          "uninstall_cmd": "npm uninstall -g @sma1lboy/rove",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "rove"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/Sma1lboy/rove/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "195",
+        "github_stars_checked_at": "2026-12-08T03:44:24.992795+00:00",
+        "github_repository_id": "R_kgDOSYmGLQ",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/Sma1lboy/rove/commit/aa4a4e36d1dec10e75329092e03dd5d2cbc4bf40",
+        "vendor": "Sma1lboy",
+        "notes": "Requires Git and at least one supported agent CLI. Needs Bun 1.3.11 or later and can offer to install it on first launch. Native Windows also needs Node and Git.",
         "license": "MIT"
       }
     }
