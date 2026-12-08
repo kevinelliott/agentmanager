@@ -1,7 +1,7 @@
 {
-  "version": "1.0.94",
+  "version": "1.0.95",
   "schema_version": 1,
-  "last_updated": "2026-12-08T07:11:16.131091+00:00",
+  "last_updated": "2026-12-08T08:08:23.417128+00:00",
   "agents": {
     "openclaude": {
       "id": "openclaude",
@@ -21216,6 +21216,1031 @@
         "vendor": "jasonsuhari",
         "notes": "Requires Node 18 or newer. Released targets include macOS 13+ x64/arm64, glibc Linux x64/arm64, and Windows x64. Install the agents you want to launch separately.",
         "license": "MIT"
+      }
+    },
+    "google-ax": {
+      "id": "google-ax",
+      "name": "Google Agent Executor CLI",
+      "description": "Manages agent workloads and their execution environments",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/google/ax",
+      "repository": "https://github.com/google/ax",
+      "documentation": "https://github.com/google/ax#readme",
+      "install_methods": {
+        "native": {
+          "method": "native",
+          "package": "ax",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "sh -c 'set -eu; installer=$(mktemp); trap \"rm -f \\\"$installer\\\"\" EXIT; curl -fsSL -o \"$installer\" https://github.com/google/ax/releases/latest/download/install.sh; AX_INSTALL_DIR=\"$HOME/.local/bin\" sh \"$installer\"'",
+          "update_cmd": "sh -c 'set -eu; installer=$(mktemp); trap \"rm -f \\\"$installer\\\"\" EXIT; curl -fsSL -o \"$installer\" https://github.com/google/ax/releases/latest/download/install.sh; AX_INSTALL_DIR=\"$HOME/.local/bin\" sh \"$installer\"'",
+          "uninstall_cmd": "rm -f \"$HOME/.local/bin/ax\"",
+          "prereqs": [
+            "curl",
+            "sh",
+            "tar"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "ax"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/google/ax/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "15124",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOR1BXBQ",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/google/ax/commit/10cf9b0c675686b8af5061f0d9545a32b2648e23",
+        "vendor": "google",
+        "notes": "Uses the official checksum-verifying installer for macOS and Linux x64 and arm64. Set up the local or Kubernetes backend separately. Put ~/.local/bin on PATH. Use a forced update to fetch the latest release.",
+        "license": "Apache-2.0"
+      }
+    },
+    "opencodex": {
+      "id": "opencodex",
+      "name": "OpenCodex CLI",
+      "description": "Routes coding-agent requests through configurable model providers",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/lidge-jun/opencodex",
+      "repository": "https://github.com/lidge-jun/opencodex",
+      "documentation": "https://github.com/lidge-jun/opencodex#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@bitkyc08/opencodex",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @bitkyc08/opencodex",
+          "update_cmd": "npm update -g @bitkyc08/opencodex",
+          "uninstall_cmd": "npm uninstall -g @bitkyc08/opencodex",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "ocx"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/lidge-jun/opencodex/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "18918",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOS-0Giw",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/lidge-jun/opencodex/commit/423421617db634e0dfdc66327c2742a954fd5540",
+        "vendor": "lidge-jun",
+        "notes": "Requires Node 18 or newer and a working Bun runtime. With npm versions that restrict lifecycle scripts, allow the Bun dependency's installer as documented upstream. Choose provider credentials, network binding and client routing explicitly.",
+        "license": "MIT"
+      }
+    },
+    "agent-swarm": {
+      "id": "agent-swarm",
+      "name": "Agent Swarm CLI",
+      "description": "Runs and manages a shared coding-agent workspace",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/desplega-ai/agent-swarm",
+      "repository": "https://github.com/desplega-ai/agent-swarm",
+      "documentation": "https://github.com/desplega-ai/agent-swarm#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@desplega.ai/agent-swarm",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g @desplega.ai/agent-swarm",
+          "update_cmd": "npm update -g @desplega.ai/agent-swarm",
+          "uninstall_cmd": "npm uninstall -g @desplega.ai/agent-swarm",
+          "global_flag": "-g",
+          "prereqs": [
+            "node",
+            "bun"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "agent-swarm"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/desplega-ai/agent-swarm/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1186",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOQr3TmQ",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/desplega-ai/agent-swarm/commit/1893578ead5ddc21fe544ebef6c8f89ec9d857c9",
+        "vendor": "desplega-ai",
+        "notes": "Requires Bun 1.3.12 or newer and a current Node runtime for npm. Configure providers and any Docker Compose services before onboarding. Choose local or remote access explicitly.",
+        "license": "MIT"
+      }
+    },
+    "concord": {
+      "id": "concord",
+      "name": "Concord CLI",
+      "description": "Connects coding agents to shared messaging channels",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/Get-Concord-AI/concord-mcp",
+      "repository": "https://github.com/Get-Concord-AI/concord-mcp",
+      "documentation": "https://github.com/Get-Concord-AI/concord-mcp#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@concord-ai/concord-mcp",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @concord-ai/concord-mcp",
+          "update_cmd": "npm update -g @concord-ai/concord-mcp",
+          "uninstall_cmd": "npm uninstall -g @concord-ai/concord-mcp",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "concord"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/Get-Concord-AI/concord-mcp/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1963",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOTYdpZg",
+        "recent_activity_date": "2026-12-06",
+        "recent_activity_url": "https://github.com/Get-Concord-AI/concord-mcp/commit/b23318ad48ec565d6ff7e2caccca2fcebad1a1ed",
+        "vendor": "Get-Concord-AI",
+        "notes": "Requires Node 22.12 or newer. The package also supplies concord-mcp. Authenticate and select which workspaces and conversations to share.",
+        "license": "MIT"
+      }
+    },
+    "hol-guard": {
+      "id": "hol-guard",
+      "name": "HOL Guard CLI",
+      "description": "Configures local safeguards and policy checks for coding agents",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/hashgraph-online/hol-guard",
+      "repository": "https://github.com/hashgraph-online/hol-guard",
+      "documentation": "https://github.com/hashgraph-online/hol-guard#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "hol-guard",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install hol-guard",
+          "update_cmd": "uv tool upgrade hol-guard",
+          "uninstall_cmd": "uv tool uninstall hol-guard",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "hol-guard"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/hashgraph-online/hol-guard/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1145",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDORzZriw",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/hashgraph-online/hol-guard/commit/fec53a95bcba74ddb79cb61c044915de23da795f",
+        "vendor": "hashgraph-online",
+        "notes": "Requires Python 3.10 or newer. Use a supported native runtime and review the upstream platform matrix. Policy activation and agent hook setup are explicit steps.",
+        "license": "Apache-2.0"
+      }
+    },
+    "tracekit": {
+      "id": "tracekit",
+      "name": "Tracekit CLI",
+      "description": "Records coding-agent actions and verifies trace bundles",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/Cygnux-Labs/Tracekit",
+      "repository": "https://github.com/Cygnux-Labs/Tracekit",
+      "documentation": "https://github.com/Cygnux-Labs/Tracekit#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "tracekit-ai",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install tracekit-ai",
+          "update_cmd": "uv tool upgrade tracekit-ai",
+          "uninstall_cmd": "uv tool uninstall tracekit-ai",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "tracekit"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/Cygnux-Labs/Tracekit/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1014",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOUsvuUg",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/Cygnux-Labs/Tracekit/commit/c5b93307b4d5f211e959ef16013085abd7bb9067",
+        "vendor": "Cygnux-Labs",
+        "notes": "Requires Python 3.9 or newer. The tracekit-ai distribution supplies tracekit. Select the capture scope and review records before sharing them.",
+        "license": "MIT"
+      }
+    },
+    "claudexor": {
+      "id": "claudexor",
+      "name": "Claudexor CLI",
+      "description": "Manages sessions across multiple coding-agent harnesses",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/razzant/claudexor",
+      "repository": "https://github.com/razzant/claudexor",
+      "documentation": "https://github.com/razzant/claudexor#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "claudexor",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g claudexor",
+          "update_cmd": "npm update -g claudexor",
+          "uninstall_cmd": "npm uninstall -g claudexor",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "claudexor"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/razzant/claudexor/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "533",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOSxoQDA",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/razzant/claudexor/commit/ebd7b77fe14946363a13786070c5209d7274d7a5",
+        "vendor": "razzant",
+        "notes": "Requires Node 24.15 or newer. This method targets macOS and Linux. Configure providers, local account state and the optional daemon separately.",
+        "license": "MIT"
+      }
+    },
+    "dodaios": {
+      "id": "dodaios",
+      "name": "Dodaios CLI",
+      "description": "Runs local agent sessions and their supporting services",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/Dodaios/Dodaios",
+      "repository": "https://github.com/Dodaios/Dodaios",
+      "documentation": "https://github.com/Dodaios/Dodaios#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "dodaios",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install dodaios",
+          "update_cmd": "uv tool upgrade dodaios",
+          "uninstall_cmd": "uv tool uninstall dodaios",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "dodaios"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/Dodaios/Dodaios/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "485",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOSs8xWA",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/Dodaios/Dodaios/commit/0875b0fac8f1290bb4467c5a2293dd96df7fe35c",
+        "vendor": "Dodaios",
+        "notes": "Requires Python 3.11–3.14 and Git. Choose model, agent backends and access settings before starting the service.",
+        "license": "Apache-2.0"
+      }
+    },
+    "localix": {
+      "id": "localix",
+      "name": "Localix CLI",
+      "description": "Runs interactive and headless coding sessions in the terminal",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/localixai/localix-cli",
+      "repository": "https://github.com/localixai/localix-cli",
+      "documentation": "https://github.com/localixai/localix-cli#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@localix-ai/llx",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g @localix-ai/llx",
+          "update_cmd": "npm update -g @localix-ai/llx",
+          "uninstall_cmd": "npm uninstall -g @localix-ai/llx",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "llx"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/localixai/localix-cli/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "371",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOJdRgeg",
+        "recent_activity_date": "2026-12-06",
+        "recent_activity_url": "https://github.com/localixai/localix-cli/commit/d89cff0d1ccb39b336997841762d7eaaf49673d1",
+        "vendor": "localixai",
+        "notes": "Requires Node 18 or newer for its npm launcher. This method targets macOS and Linux. Choose a model provider and working directory before starting.",
+        "license": "MIT"
+      }
+    },
+    "mini-kode": {
+      "id": "mini-kode",
+      "name": "Mini Kode CLI",
+      "description": "Runs a small coding agent designed for learning and customization",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/minmaxflow/mini-kode",
+      "repository": "https://github.com/minmaxflow/mini-kode",
+      "documentation": "https://github.com/minmaxflow/mini-kode#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "mini-kode",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g mini-kode",
+          "update_cmd": "npm update -g mini-kode",
+          "uninstall_cmd": "npm uninstall -g mini-kode",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "mini-kode"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/minmaxflow/mini-kode/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "305",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOQMNmVw",
+        "recent_activity_date": "2026-11-03",
+        "recent_activity_url": "https://github.com/minmaxflow/mini-kode/commit/147ee04f57f0346773d053fd2abac0c64a9fbbc9",
+        "vendor": "minmaxflow",
+        "notes": "Requires Node 20 or newer. Configure a supported model provider and select the project directory.",
+        "license": "MIT"
+      }
+    },
+    "martin-loop": {
+      "id": "martin-loop",
+      "name": "Martin Loop CLI",
+      "description": "Runs bounded coding tasks with configurable verification steps",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/Keesan12/martin-loop",
+      "repository": "https://github.com/Keesan12/martin-loop",
+      "documentation": "https://github.com/Keesan12/martin-loop#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "martin-loop",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g martin-loop",
+          "update_cmd": "npm update -g martin-loop",
+          "uninstall_cmd": "npm uninstall -g martin-loop",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "martin-loop"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/Keesan12/martin-loop/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "262",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOR5Y0RQ",
+        "recent_activity_date": "2026-11-27",
+        "recent_activity_url": "https://github.com/Keesan12/martin-loop/commit/ddbac03d1ab9c54eaf30432c1bf5cb863cbe4423",
+        "vendor": "Keesan12",
+        "notes": "Requires Node 20 or newer. Also installs the martin alias. Select the coding backend and verification settings before launching a job.",
+        "license": "Apache-2.0"
+      }
+    },
+    "orch": {
+      "id": "orch",
+      "name": "ORCH CLI",
+      "description": "Coordinates parallel terminal coding agents",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/oxgeneral/ORCH",
+      "repository": "https://github.com/oxgeneral/ORCH",
+      "documentation": "https://github.com/oxgeneral/ORCH#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@oxgeneral/orch",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g @oxgeneral/orch",
+          "update_cmd": "npm update -g @oxgeneral/orch",
+          "uninstall_cmd": "npm uninstall -g @oxgeneral/orch",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "orch"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/oxgeneral/ORCH/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "183",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDORjp2jw",
+        "recent_activity_date": "2026-11-18",
+        "recent_activity_url": "https://github.com/oxgeneral/ORCH/commit/91bdcf08b81b7b05f524f4c60b7c87ae3ca5e348",
+        "vendor": "oxgeneral",
+        "notes": "Requires Node 20 or newer. It also publishes ao and orchestry aliases. Configure provider CLIs and choose a working repository before starting an orchestration.",
+        "license": "MIT"
+      }
+    },
+    "spine-codex": {
+      "id": "spine-codex",
+      "name": "SpineCodex CLI",
+      "description": "Runs a Codex-based terminal agent with structured task context",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/GhabiX/SpineCodex",
+      "repository": "https://github.com/GhabiX/SpineCodex",
+      "documentation": "https://github.com/GhabiX/SpineCodex#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@spinejit/spine-codex",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g @spinejit/spine-codex",
+          "update_cmd": "npm update -g @spinejit/spine-codex",
+          "uninstall_cmd": "npm uninstall -g @spinejit/spine-codex",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "spine-codex"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/GhabiX/SpineCodex/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "157",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOSZTffA",
+        "recent_activity_date": "2026-11-18",
+        "recent_activity_url": "https://github.com/GhabiX/SpineCodex/commit/d90a466a10c7b8c3ca492a827222b164bd78af52",
+        "vendor": "GhabiX",
+        "notes": "Requires Node 16 or newer for the launcher. Use supported native platforms and configure provider authentication separately.",
+        "license": "Apache-2.0"
+      }
+    },
+    "omk": {
+      "id": "omk",
+      "name": "Open Multi-Agent Kit CLI",
+      "description": "Runs an interactive coding agent with model switching and subagents",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/dmae97/omk",
+      "repository": "https://github.com/dmae97/omk",
+      "documentation": "https://github.com/dmae97/omk#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "open-multi-agent-kit",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g open-multi-agent-kit",
+          "update_cmd": "npm update -g open-multi-agent-kit",
+          "uninstall_cmd": "npm uninstall -g open-multi-agent-kit",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "omk"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/dmae97/omk/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "156",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOSQYkzQ",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/dmae97/omk/commit/7a3d1a1a13373e48e82a98b53f445c57e983d02d",
+        "vendor": "dmae97",
+        "notes": "Requires Node 22.19 or newer. Local shell tools rely on platform sandbox support such as Bubblewrap on Linux or sandbox-exec on macOS. Configure models and permissions before running.",
+        "license": "MIT"
+      }
+    },
+    "agenc": {
+      "id": "agenc",
+      "name": "AgenC CLI",
+      "description": "Runs a configurable terminal agent harness",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/tetsuo-ai/agenc-core",
+      "repository": "https://github.com/tetsuo-ai/agenc-core",
+      "documentation": "https://github.com/tetsuo-ai/agenc-core#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@tetsuo-ai/agenc",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g @tetsuo-ai/agenc",
+          "update_cmd": "npm update -g @tetsuo-ai/agenc",
+          "uninstall_cmd": "npm uninstall -g @tetsuo-ai/agenc",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "agenc"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/tetsuo-ai/agenc-core/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "148",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDORqEdSQ",
+        "recent_activity_date": "2026-11-22",
+        "recent_activity_url": "https://github.com/tetsuo-ai/agenc-core/commit/0e2fbf2d5f680396d4dda40bdc9fdd5737393db9",
+        "vendor": "tetsuo-ai",
+        "notes": "Requires Node 26.5 or newer within the Node 26 line. The published package has a postinstall step. Run onboarding separately and choose model providers and workspace permissions.",
+        "license": "MIT"
+      }
+    },
+    "waveloom": {
+      "id": "waveloom",
+      "name": "Waveloom CLI",
+      "description": "Runs a terminal coding agent optimized for DeepSeek context reuse",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/Menfre01/waveloom",
+      "repository": "https://github.com/Menfre01/waveloom",
+      "documentation": "https://github.com/Menfre01/waveloom#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "menfre01/tap/waveloom",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install menfre01/tap/waveloom",
+          "update_cmd": "brew upgrade menfre01/tap/waveloom",
+          "uninstall_cmd": "brew uninstall menfre01/tap/waveloom",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "waveloom"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/Menfre01/waveloom/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "142",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOTDowNA",
+        "recent_activity_date": "2026-11-09",
+        "recent_activity_url": "https://github.com/Menfre01/waveloom/commit/583c817cce12be1fb1b748289d56981c0a96789e",
+        "vendor": "Menfre01",
+        "notes": "The upstream tap supplies macOS and Linux x64 and arm64 binaries. Configure provider credentials and working directory before use.",
+        "license": "Apache-2.0"
+      }
+    },
+    "actplane": {
+      "id": "actplane",
+      "name": "ActPlane CLI",
+      "description": "Configures system-level workflow policies for local agents",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/eunomia-bpf/ActPlane",
+      "repository": "https://github.com/eunomia-bpf/ActPlane",
+      "documentation": "https://github.com/eunomia-bpf/ActPlane#readme",
+      "install_methods": {
+        "cargo": {
+          "method": "cargo",
+          "package": "actplane",
+          "platforms": [
+            "linux"
+          ],
+          "command": "cargo install --locked actplane",
+          "update_cmd": "cargo install --locked --force actplane",
+          "uninstall_cmd": "cargo uninstall actplane",
+          "prereqs": [
+            "cargo"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "actplane"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/eunomia-bpf/ActPlane/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "117",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOSlV30g",
+        "recent_activity_date": "2026-11-26",
+        "recent_activity_url": "https://github.com/eunomia-bpf/ActPlane/commit/3f936985128696cfbcaed49a3c450fd5bdb222e7",
+        "vendor": "eunomia-bpf",
+        "notes": "Requires a recent Rust toolchain and Linux with a compatible eBPF kernel. Put Cargo's bin directory on PATH. Policy loading has separate privilege requirements. Force updates to rebuild the latest crate.",
+        "license": "MIT"
+      }
+    },
+    "reevesagents": {
+      "id": "reevesagents",
+      "name": "ReevesAgents TUI",
+      "description": "Manages side-by-side sessions for installed coding agents",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/mertkayacs/reevesagents",
+      "repository": "https://github.com/mertkayacs/reevesagents",
+      "documentation": "https://github.com/mertkayacs/reevesagents#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "reevesagents",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g reevesagents",
+          "update_cmd": "npm update -g reevesagents",
+          "uninstall_cmd": "npm uninstall -g reevesagents",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "reevesagents"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/mertkayacs/reevesagents/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "116",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOST1r2w",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/mertkayacs/reevesagents/commit/c144598b21ef0e454271f118fafe5fe64c8e6ecc",
+        "vendor": "mertkayacs",
+        "notes": "Requires Node 22.12 or newer. Install and authenticate the agent CLIs first. Attach hooks and start terminal or web sessions explicitly.",
+        "license": "Apache-2.0"
+      }
+    },
+    "codex-infinity": {
+      "id": "codex-infinity",
+      "name": "Codex Infinity CLI",
+      "description": "Runs a separate Codex-derived terminal coding agent",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/lee101/codex-infinity",
+      "repository": "https://github.com/lee101/codex-infinity",
+      "documentation": "https://github.com/lee101/codex-infinity#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@codex-infinity/codex-infinity",
+          "platforms": [
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @codex-infinity/codex-infinity",
+          "update_cmd": "npm update -g @codex-infinity/codex-infinity",
+          "uninstall_cmd": "npm uninstall -g @codex-infinity/codex-infinity",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "codex-infinity"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/lee101/codex-infinity/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "104",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDOQEjQ1g",
+        "recent_activity_date": "2026-11-29",
+        "recent_activity_url": "https://github.com/lee101/codex-infinity/commit/d73f8f24e67b7e890aec4a1e6e5a5963101a4b25",
+        "vendor": "lee101",
+        "notes": "The npm launcher declares Node 16 or newer and targets x64 Linux and Windows. Configure credentials, workspace settings and any long-running tasks separately.",
+        "license": "Apache-2.0"
+      }
+    },
+    "adhdev": {
+      "id": "adhdev",
+      "name": "ADHDev Standalone CLI",
+      "description": "Hosts a local dashboard for coding-agent sessions",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/vilmire/adhdev",
+      "repository": "https://github.com/vilmire/adhdev",
+      "documentation": "https://github.com/vilmire/adhdev#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@adhdev/daemon-standalone",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @adhdev/daemon-standalone",
+          "update_cmd": "npm update -g @adhdev/daemon-standalone",
+          "uninstall_cmd": "npm uninstall -g @adhdev/daemon-standalone",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "adhdev"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/vilmire/adhdev/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "127",
+        "github_stars_checked_at": "2026-12-08T08:08:23.417128+00:00",
+        "github_repository_id": "R_kgDORpo2Xw",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/vilmire/adhdev/commit/f4509aaeb4f59f96d65152b1a10057251d03bdbb",
+        "vendor": "vilmire",
+        "notes": "The standalone package supplies the daemon and MCP launcher. Use a current compatible Node runtime and Node 22 on Windows. Configure agent adapters and remote access explicitly.",
+        "license": "AGPL-3.0"
       }
     }
   }
