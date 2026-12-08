@@ -1,7 +1,7 @@
 {
-  "version": "1.0.93",
+  "version": "1.0.94",
   "schema_version": 1,
-  "last_updated": "2026-12-08T03:44:24.992795+00:00",
+  "last_updated": "2026-12-08T07:11:16.131091+00:00",
   "agents": {
     "openclaude": {
       "id": "openclaude",
@@ -20197,6 +20197,1024 @@
         "recent_activity_url": "https://github.com/Sma1lboy/rove/commit/aa4a4e36d1dec10e75329092e03dd5d2cbc4bf40",
         "vendor": "Sma1lboy",
         "notes": "Requires Git and at least one supported agent CLI. Needs Bun 1.3.11 or later and can offer to install it on first launch. Native Windows also needs Node and Git.",
+        "license": "MIT"
+      }
+    },
+    "multica": {
+      "id": "multica",
+      "name": "Multica CLI",
+      "description": "Connects coding-agent hosts to a shared task workspace",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/multica-ai/multica",
+      "repository": "https://github.com/multica-ai/multica",
+      "documentation": "https://github.com/multica-ai/multica#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "multica-ai/tap/multica",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install multica-ai/tap/multica",
+          "update_cmd": "brew upgrade multica-ai/tap/multica",
+          "uninstall_cmd": "brew uninstall multica-ai/tap/multica",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "multica"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/multica-ai/multica/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "59498",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOQ5MB9g",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/multica-ai/multica/commit/e39df4d5e0455ad8666e624c1cdb7c9c0bd46b0e",
+        "vendor": "multica-ai",
+        "notes": "The tap provides standalone macOS and Linux binaries for x64 and arm64. Sign in and configure runtime access before starting a daemon."
+      }
+    },
+    "browserskill": {
+      "id": "browserskill",
+      "name": "BrowserSkill CLI",
+      "description": "Connects shell-based agents to a browser through a companion extension",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/Tencent/BrowserSkill",
+      "repository": "https://github.com/Tencent/BrowserSkill",
+      "documentation": "https://github.com/Tencent/BrowserSkill#readme",
+      "install_methods": {
+        "native": {
+          "method": "native",
+          "package": "bsk",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "sh -c 'set -eu; installer=$(mktemp); trap \"rm -f \\\"$installer\\\"\" EXIT; curl -fsSL -o \"$installer\" https://raw.githubusercontent.com/Tencent/BrowserSkill/main/install.sh; BSK_INSTALL_DIR=\"$HOME/.local/bin\" sh \"$installer\"'",
+          "update_cmd": "sh -c 'set -eu; installer=$(mktemp); trap \"rm -f \\\"$installer\\\"\" EXIT; curl -fsSL -o \"$installer\" https://raw.githubusercontent.com/Tencent/BrowserSkill/main/install.sh; BSK_INSTALL_DIR=\"$HOME/.local/bin\" sh \"$installer\"'",
+          "uninstall_cmd": "rm -f \"$HOME/.local/bin/bsk\"",
+          "prereqs": [
+            "curl",
+            "sh",
+            "tar"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "bsk"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/Tencent/BrowserSkill/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "10979",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOTBhgGw",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/Tencent/BrowserSkill/commit/e870a062cd507a983e371fb21955909e826e86c6",
+        "vendor": "Tencent",
+        "notes": "The upstream CLI installer verifies release checksums and may update shell PATH configuration. Install and authorize the companion extension separately. Choose which browser profiles and pages agents can access. Use a forced update to fetch the current upstream release.",
+        "license": "MIT"
+      }
+    },
+    "ante": {
+      "id": "ante",
+      "name": "Ante CLI",
+      "description": "Runs an interactive coding agent with local model support",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/AntigmaLabs/ante",
+      "repository": "https://github.com/AntigmaLabs/ante",
+      "documentation": "https://github.com/AntigmaLabs/ante#readme",
+      "install_methods": {
+        "native": {
+          "method": "native",
+          "package": "ante",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "sh -c 'set -eu; installer=$(mktemp); trap \"rm -f \\\"$installer\\\"\" EXIT; curl -fsSL -o \"$installer\" https://ante.run/install.sh; ANTE_INSTALL_DIR=\"$HOME/.local/bin\" bash \"$installer\"'",
+          "update_cmd": "sh -c 'set -eu; installer=$(mktemp); trap \"rm -f \\\"$installer\\\"\" EXIT; curl -fsSL -o \"$installer\" https://ante.run/install.sh; ANTE_INSTALL_DIR=\"$HOME/.local/bin\" bash \"$installer\"'",
+          "uninstall_cmd": "rm -f \"$HOME/.local/bin/ante\"",
+          "prereqs": [
+            "curl",
+            "sh",
+            "bash",
+            "tar"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "ante"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/AntigmaLabs/ante/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "2123",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOQuBbvA",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/AntigmaLabs/ante/commit/1b65c23dd221a41cb1991c7aec01641a85ef8258",
+        "vendor": "AntigmaLabs",
+        "notes": "The upstream installer verifies release checksums and installs the CLI in ~/.local/bin. Configure any local inference engine, models and access permissions separately. Use a forced update to fetch the current upstream release.",
+        "license": "Apache-2.0"
+      }
+    },
+    "oh-my-agent": {
+      "id": "oh-my-agent",
+      "name": "Oh My Agent CLI",
+      "description": "Installs and configures reusable agent skills and workflows",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/first-fluke/oh-my-agent",
+      "repository": "https://github.com/first-fluke/oh-my-agent",
+      "documentation": "https://github.com/first-fluke/oh-my-agent#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "oh-my-agent",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g oh-my-agent",
+          "update_cmd": "npm update -g oh-my-agent",
+          "uninstall_cmd": "npm uninstall -g oh-my-agent",
+          "global_flag": "-g",
+          "prereqs": [
+            "node",
+            "bun"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "oma"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/first-fluke/oh-my-agent/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1502",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDORE1FMw",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/first-fluke/oh-my-agent/commit/261e5d3e733bc93d6a6e2598d947fb778ce401e3",
+        "vendor": "first-fluke",
+        "notes": "Requires Bun on PATH for the CLI. Select the project and agent integrations before running setup. Windows hooks and optional integrations can require Bash.",
+        "license": "MIT"
+      }
+    },
+    "numbat": {
+      "id": "numbat",
+      "name": "Numbat CLI",
+      "description": "Inventories local coding agents and reviews their activity records",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/perplexityai/numbat",
+      "repository": "https://github.com/perplexityai/numbat",
+      "documentation": "https://github.com/perplexityai/numbat#readme",
+      "install_methods": {
+        "native": {
+          "method": "native",
+          "package": "github.com/perplexityai/numbat/cmd/numbat",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "GOBIN=\"$HOME/.local/bin\" go install github.com/perplexityai/numbat/cmd/numbat@latest",
+          "update_cmd": "GOBIN=\"$HOME/.local/bin\" go install github.com/perplexityai/numbat/cmd/numbat@latest",
+          "uninstall_cmd": "rm -f \"$HOME/.local/bin/numbat\"",
+          "prereqs": [
+            "go"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "numbat"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/perplexityai/numbat/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "1194",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOTh-Q_A",
+        "recent_activity_date": "2026-12-03",
+        "recent_activity_url": "https://github.com/perplexityai/numbat/commit/ddca6969e42d0dd3e1e30238ab01d5c66ac1d145",
+        "vendor": "perplexityai",
+        "notes": "Requires Go 1.26.10 or newer. AgentManager installs the binary in ~/.local/bin. Keep that directory on PATH. Go source builds report a development version. Use a forced update to install the latest source release. Live capture and enforcement need explicit hook configuration. Review session records before sharing them.",
+        "license": "Apache-2.0"
+      }
+    },
+    "agentsight": {
+      "id": "agentsight",
+      "name": "AgentSight CLI",
+      "description": "Observes local AI agent processes with system-level tracing",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/eunomia-bpf/agentsight",
+      "repository": "https://github.com/eunomia-bpf/agentsight",
+      "documentation": "https://github.com/eunomia-bpf/agentsight#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "eunomia-bpf/tap/agentsight",
+          "platforms": [
+            "linux"
+          ],
+          "command": "brew install eunomia-bpf/tap/agentsight",
+          "update_cmd": "brew upgrade eunomia-bpf/tap/agentsight",
+          "uninstall_cmd": "brew uninstall eunomia-bpf/tap/agentsight",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "agentsight"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/eunomia-bpf/agentsight/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "822",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOPInScA",
+        "recent_activity_date": "2026-11-30",
+        "recent_activity_url": "https://github.com/eunomia-bpf/agentsight/commit/23cb283e46260e5aef9f8dc1d197f4b23d8ca2ed",
+        "vendor": "eunomia-bpf",
+        "notes": "The formula targets Linux x64. Running tracing requires a compatible kernel and appropriate eBPF permissions. Select your own processes and handle captured data as sensitive.",
+        "license": "MIT"
+      }
+    },
+    "cecli": {
+      "id": "cecli",
+      "name": "CECLI",
+      "description": "Runs a terminal coding agent with plugin and model support",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/cecli-dev/cecli",
+      "repository": "https://github.com/cecli-dev/cecli",
+      "documentation": "https://github.com/cecli-dev/cecli#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "cecli-dev",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install cecli-dev",
+          "update_cmd": "uv tool upgrade cecli-dev",
+          "uninstall_cmd": "uv tool uninstall cecli-dev",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "cecli"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/cecli-dev/cecli/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "425",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOPXOWcg",
+        "recent_activity_date": "2026-12-06",
+        "recent_activity_url": "https://github.com/cecli-dev/cecli/commit/429451723cbb9aea5e66e0056881754c501013ed",
+        "vendor": "cecli-dev",
+        "notes": "Requires Python 3.10 or newer. Upstream examples use Python 3.12. Configure model credentials and review plugin permissions before use.",
+        "license": "Apache-2.0"
+      }
+    },
+    "pi-rust-rpi": {
+      "id": "pi-rust-rpi",
+      "name": "RPI CLI",
+      "description": "Runs a Rust coding agent inspired by Pi with resumable sessions",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/bigfish1913/pi-rust",
+      "repository": "https://github.com/bigfish1913/pi-rust",
+      "documentation": "https://github.com/bigfish1913/pi-rust#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "@bigfishnpm/rpi",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g @bigfishnpm/rpi",
+          "update_cmd": "npm update -g @bigfishnpm/rpi",
+          "uninstall_cmd": "npm uninstall -g @bigfishnpm/rpi",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "rpi"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/bigfish1913/pi-rust/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "363",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOT5DfjA",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/bigfish1913/pi-rust/commit/d7e1e3f2a72cf352dbbdca7d92a18e8550a9c7fd",
+        "vendor": "bigfish1913",
+        "notes": "Requires Node 20 or newer. Postinstall downloads and verifies a native executable for macOS x64/arm64, Linux x64 or ARM64 glibc and Linux x64 musl, or Windows x64.",
+        "license": "MIT"
+      }
+    },
+    "mulmoterminal": {
+      "id": "mulmoterminal",
+      "name": "MulmoTerminal CLI",
+      "description": "Launches a terminal grid for parallel coding-agent sessions",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/receptron/mulmoterminal",
+      "repository": "https://github.com/receptron/mulmoterminal",
+      "documentation": "https://github.com/receptron/mulmoterminal#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "mulmoterminal",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g mulmoterminal",
+          "update_cmd": "npm update -g mulmoterminal",
+          "uninstall_cmd": "npm uninstall -g mulmoterminal",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "mulmoterminal"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/receptron/mulmoterminal/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "288",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOS6aT6w",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/receptron/mulmoterminal/commit/ecedf87ce4497e0bf3be4ce1186e4918c145eb17",
+        "vendor": "receptron",
+        "notes": "Requires Node 24.15 or newer, Git and the selected agent CLI. GitHub workflows also use gh. Choose workspaces and any remote access before starting the server.",
+        "license": "MIT"
+      }
+    },
+    "flameox": {
+      "id": "flameox",
+      "name": "Flameox CLI",
+      "description": "Captures profiling evidence to help agents diagnose performance regressions",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/morluto/flameox",
+      "repository": "https://github.com/morluto/flameox",
+      "documentation": "https://github.com/morluto/flameox#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "flameox",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "uv tool install flameox",
+          "update_cmd": "uv tool upgrade flameox",
+          "uninstall_cmd": "uv tool uninstall flameox",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "flameox"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/morluto/flameox/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "250",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOTjLZDA",
+        "recent_activity_date": "2026-12-02",
+        "recent_activity_url": "https://github.com/morluto/flameox/commit/d7a8a04fb625f4bd1dc8215dce069e8456b3b07d",
+        "vendor": "morluto",
+        "notes": "Requires Python 3.12 or newer. Supported profiling backends have their own OS and runtime requirements. Select the benchmark, output location and evidence scope explicitly.",
+        "license": "MIT"
+      }
+    },
+    "alysis-code": {
+      "id": "alysis-code",
+      "name": "Alysis Code CLI",
+      "description": "Runs the Alysis coding agent from a terminal session",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/AlysisAi/AlysisCode",
+      "repository": "https://github.com/AlysisAi/AlysisCode",
+      "documentation": "https://github.com/AlysisAi/AlysisCode#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "alysis-code",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "uv tool install alysis-code",
+          "update_cmd": "uv tool upgrade alysis-code",
+          "uninstall_cmd": "uv tool uninstall alysis-code",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "alysis-code"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/AlysisAi/AlysisCode/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "243",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOSYKZdw",
+        "recent_activity_date": "2026-12-06",
+        "recent_activity_url": "https://github.com/AlysisAi/AlysisCode/commit/b853504ff9d4cd09d49a5123684e610eb8e411d2",
+        "vendor": "AlysisAi",
+        "notes": "Requires Python 3.11 or newer. Configure the model, project and tool permissions separately.",
+        "license": "Apache-2.0"
+      }
+    },
+    "ordewell": {
+      "id": "ordewell",
+      "name": "Ordewell CLI",
+      "description": "Coordinates coding agents from an editable project task plan",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/ordewell/ordewell",
+      "repository": "https://github.com/ordewell/ordewell",
+      "documentation": "https://github.com/ordewell/ordewell#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "ordewell",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g ordewell",
+          "update_cmd": "npm update -g ordewell",
+          "uninstall_cmd": "npm uninstall -g ordewell",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "ordewell"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/ordewell/ordewell/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "224",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOTpZ4Gg",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/ordewell/ordewell/commit/71e8bf062a3bf8332bc09d2af9acf4b9ae28f03b",
+        "vendor": "ordewell",
+        "notes": "Requires Node 20.3 or newer. Configure installed agent CLIs and review the worktree and execution settings before running tasks.",
+        "license": "Apache-2.0"
+      }
+    },
+    "autopilot-ai": {
+      "id": "autopilot-ai",
+      "name": "Autopilot CLI",
+      "description": "Runs an interactive coding agent with configurable models and sandboxed workers",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/directionally-local/autopilot",
+      "repository": "https://github.com/directionally-local/autopilot",
+      "documentation": "https://github.com/directionally-local/autopilot#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "autopilot-ai",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g autopilot-ai",
+          "update_cmd": "npm update -g autopilot-ai",
+          "uninstall_cmd": "npm uninstall -g autopilot-ai",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "autopilot"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/directionally-local/autopilot/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "222",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOSImdTw",
+        "recent_activity_date": "2026-12-04",
+        "recent_activity_url": "https://github.com/directionally-local/autopilot/commit/ef38dd2d41531dceaf9ae274a04daf006159f669",
+        "vendor": "directionally-local",
+        "notes": "Requires Node 22.23.4+ on Node 22, 24.22.1+ on Node 24, or 26.12.1+. Set up a model provider and choose sandbox permissions before starting work.",
+        "license": "MIT"
+      }
+    },
+    "vibepod": {
+      "id": "vibepod",
+      "name": "VibePod CLI",
+      "description": "Runs coding agents in isolated container environments",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/VibePod/vibepod-cli",
+      "repository": "https://github.com/VibePod/vibepod-cli",
+      "documentation": "https://github.com/VibePod/vibepod-cli#readme",
+      "install_methods": {
+        "uv": {
+          "method": "uv",
+          "package": "vibepod",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "uv tool install vibepod",
+          "update_cmd": "uv tool upgrade vibepod",
+          "uninstall_cmd": "uv tool uninstall vibepod",
+          "prereqs": [
+            "uv"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "vibepod"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/VibePod/vibepod-cli/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "202",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDORNYLaw",
+        "recent_activity_date": "2026-11-15",
+        "recent_activity_url": "https://github.com/VibePod/vibepod-cli/commit/1abfb269ab2a48ff3fa96ad20313fc2e3ce25e5c",
+        "vendor": "VibePod",
+        "notes": "Requires Python 3.10 or newer. Configure a supported container runtime, project mounts and model access before launching containers.",
+        "license": "MIT"
+      }
+    },
+    "codex-profile": {
+      "id": "codex-profile",
+      "name": "Codex Profiles CLI",
+      "description": "Manages separate named configuration profiles for Codex CLI",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/Ducksss/codex-profiles",
+      "repository": "https://github.com/Ducksss/codex-profiles",
+      "documentation": "https://github.com/Ducksss/codex-profiles#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "ducksss/tap/codex-profile",
+          "platforms": [
+            "darwin"
+          ],
+          "command": "brew install ducksss/tap/codex-profile",
+          "update_cmd": "brew upgrade ducksss/tap/codex-profile",
+          "uninstall_cmd": "brew uninstall ducksss/tap/codex-profile",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "codex-profile"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/Ducksss/codex-profiles/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "199",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOSMGvbg",
+        "recent_activity_date": "2026-11-06",
+        "recent_activity_url": "https://github.com/Ducksss/codex-profiles/commit/d028dc0620f8ddd57bffe5b85d3fa7ce8b19a544",
+        "vendor": "Ducksss",
+        "notes": "The macOS Homebrew formula also supplies the codex-profiles alias. Configure each profile and account explicitly. Desktop integration requires the corresponding ChatGPT app.",
+        "license": "MIT"
+      }
+    },
+    "looptroop": {
+      "id": "looptroop",
+      "name": "LoopTroop CLI",
+      "description": "Coordinates local agent planning and worktree execution",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/looptroop-ai/LoopTroop",
+      "repository": "https://github.com/looptroop-ai/LoopTroop",
+      "documentation": "https://github.com/looptroop-ai/LoopTroop#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "looptroop",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g looptroop",
+          "update_cmd": "npm update -g looptroop",
+          "uninstall_cmd": "npm uninstall -g looptroop",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "looptroop"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/looptroop-ai/LoopTroop/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "184",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDORdY5qw",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/looptroop-ai/LoopTroop/commit/17aec0741b282185dc411fb414cb07882320eedf",
+        "vendor": "looptroop-ai",
+        "notes": "Requires Node 24.20 or newer. Set up supported providers and choose repository and worktree settings before starting runs.",
+        "license": "MIT"
+      }
+    },
+    "clideck": {
+      "id": "clideck",
+      "name": "CLIDeck CLI",
+      "description": "Launches a dashboard for coordinating multiple coding-agent terminals",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/rustykuntz/clideck",
+      "repository": "https://github.com/rustykuntz/clideck",
+      "documentation": "https://github.com/rustykuntz/clideck#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "clideck",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g clideck",
+          "update_cmd": "npm update -g clideck",
+          "uninstall_cmd": "npm uninstall -g clideck",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "clideck"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/rustykuntz/clideck/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "161",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDORdEGRQ",
+        "recent_activity_date": "2026-11-25",
+        "recent_activity_url": "https://github.com/rustykuntz/clideck/commit/f00ec91fe79270fd3ed471c87ce5576f0497ae75",
+        "vendor": "rustykuntz",
+        "notes": "Requires Node 22.12 or newer. Install and authenticate the selected agent CLIs before creating a workspace.",
+        "license": "MIT"
+      }
+    },
+    "san": {
+      "id": "san",
+      "name": "San CLI",
+      "description": "Runs a native terminal agent with configurable model providers",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/genai-io/san",
+      "repository": "https://github.com/genai-io/san",
+      "documentation": "https://github.com/genai-io/san#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "genai-io/san/san",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install genai-io/san/san",
+          "update_cmd": "brew upgrade genai-io/san/san",
+          "uninstall_cmd": "brew uninstall genai-io/san/san",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "san"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/genai-io/san/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "147",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOMtZDYA",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/genai-io/san/commit/ec28b9ab2ba744aaad016b1b4b36c0021ea05f1c",
+        "vendor": "genai-io",
+        "notes": "The upstream tap ships macOS and Linux x64 and arm64 binaries. Configure provider and workspace access separately.",
+        "license": "Apache-2.0"
+      }
+    },
+    "open-walnut": {
+      "id": "open-walnut",
+      "name": "Open Walnut CLI",
+      "description": "Manages persistent Claude Code sessions from a local host",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/EvanZhang008/open-walnut",
+      "repository": "https://github.com/EvanZhang008/open-walnut",
+      "documentation": "https://github.com/EvanZhang008/open-walnut#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "evanzhang008/tap/open-walnut",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install evanzhang008/tap/open-walnut",
+          "update_cmd": "brew upgrade evanzhang008/tap/open-walnut",
+          "uninstall_cmd": "brew uninstall evanzhang008/tap/open-walnut",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "walnut"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/EvanZhang008/open-walnut/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "143",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDORXSbgg",
+        "recent_activity_date": "2026-12-08",
+        "recent_activity_url": "https://github.com/EvanZhang008/open-walnut/commit/b950afdd09ec101334fd866924688a47190f67b0",
+        "vendor": "EvanZhang008",
+        "notes": "The Homebrew formula supplies walnut and open-walnut for macOS and Linux x64 and arm64. Install Claude Code separately and configure access before exposing its web interface.",
+        "license": "MIT"
+      }
+    },
+    "gridbash": {
+      "id": "gridbash",
+      "name": "GridBash TUI",
+      "description": "Organizes multiple coding-agent terminals in a grid",
+      "category": "coding",
+      "tags": [
+        "agents",
+        "coding"
+      ],
+      "homepage": "https://github.com/jasonsuhari/gridbash",
+      "repository": "https://github.com/jasonsuhari/gridbash",
+      "documentation": "https://github.com/jasonsuhari/gridbash#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "gridbash",
+          "platforms": [
+            "darwin",
+            "linux",
+            "windows"
+          ],
+          "command": "npm install -g gridbash",
+          "update_cmd": "npm update -g gridbash",
+          "uninstall_cmd": "npm uninstall -g gridbash",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "gridbash"
+        ],
+        "version_cmd": ""
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/jasonsuhari/gridbash/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "github_stars": "132",
+        "github_stars_checked_at": "2026-12-08T07:11:16.131091+00:00",
+        "github_repository_id": "R_kgDOTOnRNw",
+        "recent_activity_date": "2026-12-07",
+        "recent_activity_url": "https://github.com/jasonsuhari/gridbash/commit/d5ce64d547a715730620651ad96ae3e629061a40",
+        "vendor": "jasonsuhari",
+        "notes": "Requires Node 18 or newer. Released targets include macOS 13+ x64/arm64, glibc Linux x64/arm64, and Windows x64. Install the agents you want to launch separately.",
         "license": "MIT"
       }
     }
