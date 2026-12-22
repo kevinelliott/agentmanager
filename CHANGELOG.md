@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-22
+
 ### Added
 
 - Added 20 recently active terminal tools for coding-agent sessions, model
@@ -34,10 +36,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   README, website counts and setup documentation. Verified package identities,
   executable mappings, platform/runtime requirements and upstream evidence are
   recorded in `docs/catalog/research-2026-12-05-engin-12.csv`.
-
-## [1.6.0] - 2026-11-13
-
-### Added
 
 - Twenty additional tools (329 total): MiMoCode, Jumbo, Claude-Mem, Socket,
   Arcade MCP, Gradio, Microsoft APM, MinerU, Basic Memory, Instructor,
