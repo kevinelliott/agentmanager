@@ -1,7 +1,7 @@
 {
-  "version": "1.0.95",
+  "version": "1.0.96",
   "schema_version": 1,
-  "last_updated": "2026-12-08T08:19:47.853817+00:00",
+  "last_updated": "2027-01-02T08:09:10.096605+00:00",
   "agents": {
     "openclaude": {
       "id": "openclaude",
@@ -22240,6 +22240,183 @@
         "vendor": "vilmire",
         "notes": "The standalone package supplies the daemon and MCP launcher. Use a current compatible Node runtime and Node 22 on Windows. Configure agent adapters and remote access explicitly.",
         "license": "AGPL-3.0"
+      }
+    },
+    "veto": {
+      "id": "veto",
+      "name": "Veto",
+      "description": "Routes coding tasks by cost and requires the selected model to accept each task before execution",
+      "homepage": "https://github.com/oleg-koval/veto",
+      "repository": "https://github.com/oleg-koval/veto",
+      "documentation": "https://github.com/oleg-koval/veto#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "oleg-koval/tap/veto",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install oleg-koval/tap/veto",
+          "update_cmd": "brew upgrade oleg-koval/tap/veto",
+          "uninstall_cmd": "brew uninstall oleg-koval/tap/veto",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "veto"
+        ],
+        "version_cmd": "veto --version",
+        "version_regex": "(\\d+\\.\\d+\\.\\d+)",
+        "signatures": {
+          "brew": {
+            "check_cmd": "brew list oleg-koval/tap/veto",
+            "paths": []
+          }
+        }
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/oleg-koval/veto/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "vendor": "oleg-koval",
+        "license": "Apache-2.0",
+        "notes": "Homebrew supports macOS and Linux on x86_64 and arm64."
+      }
+    },
+    "surplus": {
+      "id": "surplus",
+      "name": "Surplus",
+      "description": "Uses projected spare Claude Code and Codex allowance to select stronger models or reasoning levels",
+      "homepage": "https://github.com/oleg-koval/surplus",
+      "repository": "https://github.com/oleg-koval/surplus",
+      "documentation": "https://github.com/oleg-koval/surplus#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "surplus-cli",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g surplus-cli",
+          "update_cmd": "npm update -g surplus-cli",
+          "uninstall_cmd": "npm uninstall -g surplus-cli",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "surplus"
+        ],
+        "version_cmd": "surplus --version",
+        "version_regex": "(\\d+\\.\\d+\\.\\d+)",
+        "signatures": {
+          "npm": {
+            "check_cmd": "npm list -g surplus-cli --json",
+            "paths": []
+          }
+        }
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/oleg-koval/surplus/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "vendor": "oleg-koval",
+        "license": "MIT",
+        "notes": "Requires Node.js ^22.21.0 or >=24.10.0. Run surplus demo to preview decisions. Wrapper and hook setup is opt-in via surplus install."
+      }
+    },
+    "goose-owner": {
+      "id": "goose-owner",
+      "name": "Goose Owner",
+      "description": "Adds Git-aware verification receipts, resumable tasks and morning reports to Goose CLI",
+      "homepage": "https://github.com/oleg-koval/goose-owner",
+      "repository": "https://github.com/oleg-koval/goose-owner",
+      "documentation": "https://github.com/oleg-koval/goose-owner#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "oleg-koval/goose-owner/goose-owner",
+          "command": "brew tap oleg-koval/goose-owner https://github.com/oleg-koval/goose-owner.git && brew install oleg-koval/goose-owner/goose-owner",
+          "update_cmd": "brew upgrade oleg-koval/goose-owner/goose-owner",
+          "uninstall_cmd": "brew uninstall oleg-koval/goose-owner/goose-owner",
+          "platforms": [
+            "darwin"
+          ],
+          "prereqs": [
+            "brew",
+            "brew tap oleg-koval/goose-owner https://github.com/oleg-koval/goose-owner.git"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "goose-owner-demo"
+        ],
+        "version_cmd": "brew list --versions oleg-koval/goose-owner/goose-owner",
+        "version_regex": "(\\d+\\.\\d+\\.\\d+)"
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/oleg-koval/goose-owner/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "vendor": "oleg-koval",
+        "license": "Apache-2.0",
+        "notes": "Before installing with AgentManager, run brew tap oleg-koval/goose-owner https://github.com/oleg-koval/goose-owner.git. Run goose-owner-demo without a profile. For a fresh profile, install Goose separately and review goose-owner-setup --check before setup. Homebrew only manages the helpers."
+      }
+    },
+    "charter": {
+      "id": "charter",
+      "name": "Charter",
+      "description": "Enforces repository rules through automated checks, reviews and required pull request sections",
+      "homepage": "https://github.com/oleg-koval/charter",
+      "repository": "https://github.com/oleg-koval/charter",
+      "documentation": "https://github.com/oleg-koval/charter#readme",
+      "install_methods": {
+        "native": {
+          "method": "native",
+          "command": "script=$(curl -fsSL https://raw.githubusercontent.com/oleg-koval/charter/986784467ab57271cd3a68d6adfb302b20ea3198/install.sh) && printf \"%s\\n\" \"$script\" | CHARTER_INSTALL_DIR=\"$HOME/.local/bin\" sh",
+          "update_cmd": "script=$(curl -fsSL https://raw.githubusercontent.com/oleg-koval/charter/986784467ab57271cd3a68d6adfb302b20ea3198/install.sh) && printf \"%s\\n\" \"$script\" | CHARTER_INSTALL_DIR=\"$HOME/.local/bin\" sh",
+          "uninstall_cmd": "rm -f \"$HOME/.local/bin/charter\"",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "prereqs": [
+            "curl",
+            "tar"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "charter"
+        ],
+        "version_cmd": "charter --version",
+        "version_regex": "(\\d+\\.\\d+\\.\\d+)"
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/oleg-koval/charter/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "vendor": "oleg-koval",
+        "license": "MIT",
+        "notes": "Installs the latest release into ~/.local/bin on x86_64 or arm64. Add that directory to PATH. The installer verifies the release checksum with sha256sum or shasum."
       }
     }
   }
