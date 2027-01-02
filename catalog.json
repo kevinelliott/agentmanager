@@ -1,7 +1,7 @@
 {
-  "version": "1.0.95",
+  "version": "1.0.96",
   "schema_version": 1,
-  "last_updated": "2026-12-08T08:19:47.853817+00:00",
+  "last_updated": "2027-01-02T00:10:57.278488+00:00",
   "agents": {
     "openclaude": {
       "id": "openclaude",
@@ -22240,6 +22240,101 @@
         "vendor": "vilmire",
         "notes": "The standalone package supplies the daemon and MCP launcher. Use a current compatible Node runtime and Node 22 on Windows. Configure agent adapters and remote access explicitly.",
         "license": "AGPL-3.0"
+      }
+    },
+    "veto": {
+      "id": "veto",
+      "name": "Veto",
+      "description": "Routes coding tasks by cost and requires the selected model to accept each task before execution",
+      "homepage": "https://github.com/oleg-koval/veto",
+      "repository": "https://github.com/oleg-koval/veto",
+      "documentation": "https://github.com/oleg-koval/veto#readme",
+      "install_methods": {
+        "brew": {
+          "method": "brew",
+          "package": "oleg-koval/tap/veto",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "brew install oleg-koval/tap/veto",
+          "update_cmd": "brew upgrade oleg-koval/tap/veto",
+          "uninstall_cmd": "brew uninstall oleg-koval/tap/veto",
+          "prereqs": [
+            "brew"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "veto"
+        ],
+        "version_cmd": "veto --version",
+        "version_regex": "(\\d+\\.\\d+\\.\\d+)",
+        "signatures": {
+          "brew": {
+            "check_cmd": "brew list oleg-koval/tap/veto",
+            "paths": []
+          }
+        }
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/oleg-koval/veto/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "vendor": "oleg-koval",
+        "license": "Apache-2.0",
+        "notes": "Homebrew supports macOS and Linux on x86_64 and arm64."
+      }
+    },
+    "surplus": {
+      "id": "surplus",
+      "name": "Surplus",
+      "description": "Uses projected spare Claude Code and Codex allowance to select stronger models or reasoning levels",
+      "homepage": "https://github.com/oleg-koval/surplus",
+      "repository": "https://github.com/oleg-koval/surplus",
+      "documentation": "https://github.com/oleg-koval/surplus#readme",
+      "install_methods": {
+        "npm": {
+          "method": "npm",
+          "package": "surplus-cli",
+          "platforms": [
+            "darwin",
+            "linux"
+          ],
+          "command": "npm install -g surplus-cli",
+          "update_cmd": "npm update -g surplus-cli",
+          "uninstall_cmd": "npm uninstall -g surplus-cli",
+          "global_flag": "-g",
+          "prereqs": [
+            "node"
+          ]
+        }
+      },
+      "detection": {
+        "executables": [
+          "surplus"
+        ],
+        "version_cmd": "surplus --version",
+        "version_regex": "(\\d+\\.\\d+\\.\\d+)",
+        "signatures": {
+          "npm": {
+            "check_cmd": "npm list -g surplus-cli --json",
+            "paths": []
+          }
+        }
+      },
+      "changelog": {
+        "type": "github_releases",
+        "url": "https://api.github.com/repos/oleg-koval/surplus/releases",
+        "file_format": "markdown"
+      },
+      "metadata": {
+        "vendor": "oleg-koval",
+        "license": "MIT",
+        "notes": "Requires Node.js ^22.21.0 or >=24.10.0. Run surplus demo to preview decisions. Wrapper and hook setup is opt-in via surplus install."
       }
     }
   }
